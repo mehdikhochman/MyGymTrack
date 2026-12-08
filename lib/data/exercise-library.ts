@@ -1,0 +1,131 @@
+import type { Category, Convention, Equipment, Exercise, Muscle, Tracking } from '@/lib/db/types';
+
+// Built-in exercises. Stable ids ("ex_…") so templates, sample data and backups can reference them.
+// [key, English name, French name, primary, secondary, equipment, category, tracking, default weight convention]
+type Row = [string, string, string, Muscle, Muscle[], Equipment, Category, Tracking, Convention];
+
+const ROWS: Row[] = [
+  // Quadriceps
+  ['back_squat', 'Back Squat', 'Squat barre', 'quads', ['glutes', 'hamstrings', 'core'], 'barbell', 'compound', 'weight_reps', 'bar_included'],
+  ['front_squat', 'Front Squat', 'Squat avant', 'quads', ['glutes', 'core'], 'barbell', 'compound', 'weight_reps', 'bar_included'],
+  ['leg_press', 'Leg Press', 'Presse à cuisses', 'quads', ['glutes', 'hamstrings'], 'machine', 'compound', 'weight_reps', 'plates_only'],
+  ['hack_squat', 'Hack Squat', 'Hack squat', 'quads', ['glutes'], 'machine', 'compound', 'weight_reps', 'plates_only'],
+  ['leg_extension', 'Leg Extension', 'Leg extension', 'quads', [], 'machine', 'isolation', 'weight_reps', 'machine_stack'],
+  ['goblet_squat', 'Goblet Squat', 'Squat goblet', 'quads', ['glutes', 'core'], 'dumbbell', 'compound', 'weight_reps', 'total'],
+  ['bulgarian_split_squat', 'Bulgarian Split Squat', 'Squat bulgare', 'quads', ['glutes', 'hamstrings'], 'dumbbell', 'compound', 'weight_reps', 'per_dumbbell'],
+  ['walking_lunge', 'Walking Lunge', 'Fentes marchées', 'quads', ['glutes', 'hamstrings'], 'dumbbell', 'compound', 'weight_reps', 'per_dumbbell'],
+  ['smith_squat', 'Smith Machine Squat', 'Squat à la Smith', 'quads', ['glutes'], 'smith', 'compound', 'weight_reps', 'plates_only'],
+  ['step_up', 'Step-Up', 'Montée sur banc', 'quads', ['glutes'], 'dumbbell', 'compound', 'weight_reps', 'per_dumbbell'],
+  ['pendulum_squat', 'Pendulum Squat', 'Pendulum squat', 'quads', ['glutes'], 'machine', 'compound', 'weight_reps', 'plates_only'],
+  ['sissy_squat', 'Sissy Squat', 'Sissy squat', 'quads', [], 'bodyweight', 'isolation', 'bodyweight', 'bodyweight'],
+  ['bodyweight_squat', 'Bodyweight Squat', 'Squat au poids du corps', 'quads', ['glutes'], 'bodyweight', 'compound', 'bodyweight', 'bodyweight'],
+  // Hamstrings
+  ['romanian_deadlift', 'Romanian Deadlift', 'Soulevé de terre roumain', 'hamstrings', ['glutes', 'back'], 'barbell', 'compound', 'weight_reps', 'bar_included'],
+  ['db_romanian_deadlift', 'Dumbbell Romanian Deadlift', 'Soulevé de terre roumain haltères', 'hamstrings', ['glutes'], 'dumbbell', 'compound', 'weight_reps', 'per_dumbbell'],
+  ['seated_leg_curl', 'Seated Leg Curl', 'Leg curl assis', 'hamstrings', [], 'machine', 'isolation', 'weight_reps', 'machine_stack'],
+  ['lying_leg_curl', 'Lying Leg Curl', 'Leg curl allongé', 'hamstrings', [], 'machine', 'isolation', 'weight_reps', 'machine_stack'],
+  ['stiff_leg_deadlift', 'Stiff-Leg Deadlift', 'Soulevé de terre jambes tendues', 'hamstrings', ['glutes', 'back'], 'barbell', 'compound', 'weight_reps', 'bar_included'],
+  ['good_morning', 'Good Morning', 'Good morning', 'hamstrings', ['glutes', 'back'], 'barbell', 'compound', 'weight_reps', 'bar_included'],
+  ['nordic_curl', 'Nordic Hamstring Curl', 'Nordic curl', 'hamstrings', [], 'bodyweight', 'isolation', 'bodyweight', 'bodyweight'],
+  ['glute_ham_raise', 'Glute-Ham Raise', 'Glute-ham raise', 'hamstrings', ['glutes'], 'bodyweight', 'isolation', 'bodyweight', 'bodyweight'],
+  // Glutes
+  ['hip_thrust', 'Barbell Hip Thrust', 'Hip thrust barre', 'glutes', ['hamstrings'], 'barbell', 'compound', 'weight_reps', 'bar_included'],
+  ['glute_bridge', 'Glute Bridge', 'Pont fessier', 'glutes', ['hamstrings'], 'bodyweight', 'compound', 'bodyweight', 'bodyweight'],
+  ['cable_kickback', 'Cable Glute Kickback', 'Kickback fessier à la poulie', 'glutes', [], 'cable', 'isolation', 'weight_reps', 'machine_stack'],
+  ['hip_abduction', 'Hip Abduction Machine', 'Abducteurs à la machine', 'glutes', [], 'machine', 'isolation', 'weight_reps', 'machine_stack'],
+  ['hip_adduction', 'Hip Adduction Machine', 'Adducteurs à la machine', 'quads', [], 'machine', 'isolation', 'weight_reps', 'machine_stack'],
+  ['deadlift', 'Deadlift', 'Soulevé de terre', 'back', ['hamstrings', 'glutes', 'quads'], 'barbell', 'compound', 'weight_reps', 'bar_included'],
+  ['sumo_deadlift', 'Sumo Deadlift', 'Soulevé de terre sumo', 'glutes', ['quads', 'hamstrings', 'back'], 'barbell', 'compound', 'weight_reps', 'bar_included'],
+  // Calves
+  ['standing_calf_raise', 'Standing Calf Raise', 'Mollets debout', 'calves', [], 'machine', 'isolation', 'weight_reps', 'machine_stack'],
+  ['seated_calf_raise', 'Seated Calf Raise', 'Mollets assis', 'calves', [], 'machine', 'isolation', 'weight_reps', 'plates_only'],
+  ['leg_press_calf_raise', 'Leg Press Calf Raise', 'Mollets à la presse', 'calves', [], 'machine', 'isolation', 'weight_reps', 'plates_only'],
+  ['single_leg_calf_raise', 'Single-Leg Calf Raise', 'Mollets unilatéral', 'calves', [], 'dumbbell', 'isolation', 'weight_reps', 'per_dumbbell'],
+  // Chest
+  ['bench_press', 'Bench Press', 'Développé couché', 'chest', ['triceps', 'shoulders'], 'barbell', 'compound', 'weight_reps', 'bar_included'],
+  ['incline_bench_press', 'Incline Bench Press', 'Développé incliné barre', 'chest', ['triceps', 'shoulders'], 'barbell', 'compound', 'weight_reps', 'bar_included'],
+  ['db_bench_press', 'Dumbbell Bench Press', 'Développé couché haltères', 'chest', ['triceps', 'shoulders'], 'dumbbell', 'compound', 'weight_reps', 'per_dumbbell'],
+  ['incline_db_press', 'Incline Dumbbell Press', 'Développé incliné haltères', 'chest', ['triceps', 'shoulders'], 'dumbbell', 'compound', 'weight_reps', 'per_dumbbell'],
+  ['machine_chest_press', 'Machine Chest Press', 'Développé pectoraux machine', 'chest', ['triceps', 'shoulders'], 'machine', 'compound', 'weight_reps', 'machine_stack'],
+  ['smith_bench_press', 'Smith Machine Bench Press', 'Développé couché à la Smith', 'chest', ['triceps', 'shoulders'], 'smith', 'compound', 'weight_reps', 'plates_only'],
+  ['dips', 'Chest Dips', 'Dips pectoraux', 'chest', ['triceps', 'shoulders'], 'bodyweight', 'compound', 'bodyweight', 'bodyweight'],
+  ['push_up', 'Push-Up', 'Pompes', 'chest', ['triceps', 'shoulders', 'core'], 'bodyweight', 'compound', 'bodyweight', 'bodyweight'],
+  ['cable_fly', 'Cable Fly', 'Écarté à la poulie', 'chest', ['shoulders'], 'cable', 'isolation', 'weight_reps', 'machine_stack'],
+  ['pec_deck', 'Pec Deck', 'Pec deck', 'chest', ['shoulders'], 'machine', 'isolation', 'weight_reps', 'machine_stack'],
+  ['db_fly', 'Dumbbell Fly', 'Écarté haltères', 'chest', ['shoulders'], 'dumbbell', 'isolation', 'weight_reps', 'per_dumbbell'],
+  ['decline_bench_press', 'Decline Bench Press', 'Développé décliné', 'chest', ['triceps'], 'barbell', 'compound', 'weight_reps', 'bar_included'],
+  // Back
+  ['pull_up', 'Pull-Up', 'Tractions', 'back', ['biceps'], 'bodyweight', 'compound', 'bodyweight', 'bodyweight'],
+  ['chin_up', 'Chin-Up', 'Tractions supination', 'back', ['biceps'], 'bodyweight', 'compound', 'bodyweight', 'bodyweight'],
+  ['assisted_pull_up', 'Assisted Pull-Up', 'Tractions assistées', 'back', ['biceps'], 'machine', 'compound', 'assisted', 'assisted'],
+  ['lat_pulldown', 'Lat Pulldown', 'Tirage vertical', 'back', ['biceps'], 'cable', 'compound', 'weight_reps', 'machine_stack'],
+  ['close_grip_pulldown', 'Close-Grip Lat Pulldown', 'Tirage vertical prise serrée', 'back', ['biceps'], 'cable', 'compound', 'weight_reps', 'machine_stack'],
+  ['barbell_row', 'Barbell Row', 'Rowing barre', 'back', ['biceps', 'shoulders'], 'barbell', 'compound', 'weight_reps', 'bar_included'],
+  ['db_row', 'One-Arm Dumbbell Row', 'Rowing haltère', 'back', ['biceps'], 'dumbbell', 'compound', 'weight_reps', 'per_dumbbell'],
+  ['seated_cable_row', 'Seated Cable Row', 'Tirage horizontal', 'back', ['biceps'], 'cable', 'compound', 'weight_reps', 'machine_stack'],
+  ['t_bar_row', 'T-Bar Row', 'Rowing T-bar', 'back', ['biceps'], 'barbell', 'compound', 'weight_reps', 'plates_only'],
+  ['chest_supported_row', 'Chest-Supported Row', 'Rowing buste appuyé', 'back', ['biceps', 'shoulders'], 'machine', 'compound', 'weight_reps', 'machine_stack'],
+  ['straight_arm_pulldown', 'Straight-Arm Pulldown', 'Pull-down bras tendus', 'back', [], 'cable', 'isolation', 'weight_reps', 'machine_stack'],
+  ['back_extension', 'Back Extension', 'Extensions lombaires', 'back', ['glutes', 'hamstrings'], 'bodyweight', 'isolation', 'bodyweight', 'bodyweight'],
+  ['shrug', 'Dumbbell Shrug', 'Shrug haltères', 'back', [], 'dumbbell', 'isolation', 'weight_reps', 'per_dumbbell'],
+  ['rack_pull', 'Rack Pull', 'Rack pull', 'back', ['glutes', 'hamstrings'], 'barbell', 'compound', 'weight_reps', 'bar_included'],
+  // Shoulders
+  ['overhead_press', 'Overhead Press', 'Développé militaire', 'shoulders', ['triceps'], 'barbell', 'compound', 'weight_reps', 'bar_included'],
+  ['db_shoulder_press', 'Dumbbell Shoulder Press', 'Développé épaules haltères', 'shoulders', ['triceps'], 'dumbbell', 'compound', 'weight_reps', 'per_dumbbell'],
+  ['machine_shoulder_press', 'Machine Shoulder Press', 'Développé épaules machine', 'shoulders', ['triceps'], 'machine', 'compound', 'weight_reps', 'machine_stack'],
+  ['arnold_press', 'Arnold Press', 'Développé Arnold', 'shoulders', ['triceps'], 'dumbbell', 'compound', 'weight_reps', 'per_dumbbell'],
+  ['lateral_raise', 'Lateral Raise', 'Élévations latérales', 'shoulders', [], 'dumbbell', 'isolation', 'weight_reps', 'per_dumbbell'],
+  ['cable_lateral_raise', 'Cable Lateral Raise', 'Élévation latérale poulie', 'shoulders', [], 'cable', 'isolation', 'weight_reps', 'machine_stack'],
+  ['machine_lateral_raise', 'Machine Lateral Raise', 'Élévations latérales machine', 'shoulders', [], 'machine', 'isolation', 'weight_reps', 'machine_stack'],
+  ['rear_delt_fly', 'Rear Delt Fly', 'Oiseau', 'shoulders', ['back'], 'dumbbell', 'isolation', 'weight_reps', 'per_dumbbell'],
+  ['reverse_pec_deck', 'Reverse Pec Deck', 'Oiseau à la machine', 'shoulders', ['back'], 'machine', 'isolation', 'weight_reps', 'machine_stack'],
+  ['face_pull', 'Face Pull', 'Face pull', 'shoulders', ['back'], 'cable', 'isolation', 'weight_reps', 'machine_stack'],
+  ['front_raise', 'Front Raise', 'Élévations frontales', 'shoulders', [], 'dumbbell', 'isolation', 'weight_reps', 'per_dumbbell'],
+  ['upright_row', 'Upright Row', 'Tirage menton', 'shoulders', ['back'], 'barbell', 'compound', 'weight_reps', 'bar_included'],
+  // Biceps
+  ['barbell_curl', 'Barbell Curl', 'Curl barre', 'biceps', [], 'barbell', 'isolation', 'weight_reps', 'bar_included'],
+  ['db_curl', 'Dumbbell Curl', 'Curl haltères', 'biceps', [], 'dumbbell', 'isolation', 'weight_reps', 'per_dumbbell'],
+  ['hammer_curl', 'Hammer Curl', 'Curl marteau', 'biceps', [], 'dumbbell', 'isolation', 'weight_reps', 'per_dumbbell'],
+  ['incline_db_curl', 'Incline Dumbbell Curl', 'Curl incliné haltères', 'biceps', [], 'dumbbell', 'isolation', 'weight_reps', 'per_dumbbell'],
+  ['preacher_curl', 'Preacher Curl', 'Curl pupitre', 'biceps', [], 'barbell', 'isolation', 'weight_reps', 'bar_included'],
+  ['cable_curl', 'Cable Curl', 'Curl poulie', 'biceps', [], 'cable', 'isolation', 'weight_reps', 'machine_stack'],
+  ['ez_bar_curl', 'EZ-Bar Curl', 'Curl barre EZ', 'biceps', [], 'barbell', 'isolation', 'weight_reps', 'bar_included'],
+  ['machine_curl', 'Machine Biceps Curl', 'Curl biceps machine', 'biceps', [], 'machine', 'isolation', 'weight_reps', 'machine_stack'],
+  // Triceps
+  ['triceps_pushdown', 'Triceps Pushdown', 'Extension triceps poulie', 'triceps', [], 'cable', 'isolation', 'weight_reps', 'machine_stack'],
+  ['rope_pushdown', 'Rope Pushdown', 'Extension triceps à la corde', 'triceps', [], 'cable', 'isolation', 'weight_reps', 'machine_stack'],
+  ['overhead_triceps_extension', 'Overhead Cable Triceps Extension', 'Extension triceps nuque poulie', 'triceps', [], 'cable', 'isolation', 'weight_reps', 'machine_stack'],
+  ['skull_crusher', 'Skull Crusher', 'Barre au front', 'triceps', [], 'barbell', 'isolation', 'weight_reps', 'bar_included'],
+  ['close_grip_bench', 'Close-Grip Bench Press', 'Développé couché prise serrée', 'triceps', ['chest', 'shoulders'], 'barbell', 'compound', 'weight_reps', 'bar_included'],
+  ['db_overhead_extension', 'Dumbbell Overhead Extension', 'Extension nuque haltère', 'triceps', [], 'dumbbell', 'isolation', 'weight_reps', 'total'],
+  ['bench_dip', 'Bench Dip', 'Dips entre deux bancs', 'triceps', ['chest', 'shoulders'], 'bodyweight', 'compound', 'bodyweight', 'bodyweight'],
+  ['triceps_dip', 'Triceps Dips', 'Dips triceps', 'triceps', ['chest', 'shoulders'], 'bodyweight', 'compound', 'bodyweight', 'bodyweight'],
+  ['assisted_dip', 'Assisted Dip', 'Dips assistés', 'triceps', ['chest'], 'machine', 'compound', 'assisted', 'assisted'],
+  // Core
+  ['plank', 'Plank', 'Gainage', 'core', [], 'bodyweight', 'isolation', 'duration', 'bodyweight'],
+  ['side_plank', 'Side Plank', 'Gainage latéral', 'core', [], 'bodyweight', 'isolation', 'duration', 'bodyweight'],
+  ['crunch', 'Crunch', 'Crunch', 'core', [], 'bodyweight', 'isolation', 'reps_only', 'bodyweight'],
+  ['cable_crunch', 'Cable Crunch', 'Crunch à la poulie', 'core', [], 'cable', 'isolation', 'weight_reps', 'machine_stack'],
+  ['hanging_leg_raise', 'Hanging Leg Raise', 'Relevé de jambes suspendu', 'core', [], 'bodyweight', 'isolation', 'reps_only', 'bodyweight'],
+  ['ab_wheel', 'Ab Wheel Rollout', 'Roue abdominale', 'core', [], 'other', 'isolation', 'reps_only', 'bodyweight'],
+  ['russian_twist', 'Russian Twist', 'Rotations russes', 'core', [], 'bodyweight', 'isolation', 'reps_only', 'bodyweight'],
+  ['dead_bug', 'Dead Bug', 'Dead bug', 'core', [], 'bodyweight', 'isolation', 'reps_only', 'bodyweight'],
+  ['pallof_press', 'Pallof Press', 'Pallof press', 'core', [], 'cable', 'isolation', 'weight_reps', 'machine_stack'],
+  ['farmers_carry', "Farmer's Carry", 'Marche du fermier', 'core', ['back'], 'dumbbell', 'compound', 'duration', 'per_dumbbell'],
+  ['kettlebell_swing', 'Kettlebell Swing', 'Swing kettlebell', 'glutes', ['hamstrings', 'core'], 'kettlebell', 'compound', 'weight_reps', 'total'],
+];
+
+const BUILT_IN_DATE = '2026-01-01T00:00:00.000Z';
+
+export const builtInId = (key: string) => `ex_${key}`;
+
+export const BUILT_IN_EXERCISES: Exercise[] = ROWS.map(([key, en, fr, primaryMuscle, secondaryMuscles, equipment, category, tracking, defaultConvention]) => ({
+  id: builtInId(key),
+  name: en,
+  names: { en, fr },
+  primaryMuscle, secondaryMuscles, equipment, category, tracking, defaultConvention,
+  custom: false,
+  archived: false,
+  createdAt: BUILT_IN_DATE,
+  updatedAt: BUILT_IN_DATE,
+}));
