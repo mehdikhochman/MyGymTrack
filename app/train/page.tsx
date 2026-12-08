@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Archive, ArchiveRestore, Copy, Dumbbell, Library, Pencil, Play, Plus } from 'lucide-react';
+import { Archive, ArchiveRestore, Bike, Copy, Dumbbell, Footprints, Library, Pencil, Play, Plus } from 'lucide-react';
 import { useApp } from '@/components/app/AppProvider';
 import { Badge, Button, Card, EmptyState, PageHeader, Section } from '@/components/ui';
 import { StartSheet } from '@/components/workout/StartSheet';
@@ -46,6 +46,8 @@ export default function TrainPage() {
       <div className="grid grid-cols-2 gap-3">
         <Button variant="primary" size="lg" onClick={() => router.push('/train/edit')}><Plus className="size-5" />{t('train.newWorkout')}</Button>
         <Button variant="outline" size="lg" disabled={!!active} onClick={() => setStarting('empty')}><Dumbbell className="size-5" />{t('train.emptyWorkout')}</Button>
+        <Button variant="outline" onClick={() => router.push('/history/cardio?new=1&activity=run')}><Footprints className="size-4" />{t('cardio.run')}</Button>
+        <Button variant="outline" onClick={() => router.push('/history/cardio?new=1&activity=ride')}><Bike className="size-4" />{t('cardio.ride')}</Button>
       </div>
 
       <Section title={showArchived ? t('train.archivedWorkouts') : t('train.workouts')}

@@ -95,7 +95,7 @@ export const fr: Dict = {
   },
   history: {
     title: 'Historique', empty: 'Aucune activité', emptyHint: 'Séances terminées, courses, sorties vélo, mensurations et photos apparaissent ici.',
-    allTypes: 'Tout', workouts: 'Séances', cardio: 'Cardio', body: 'Corps', photos: 'Photos', filterWorkout: 'Séance',
+    allTypes: 'Tout', workouts: 'Séances', cardio: 'Cardio', body: 'Corps', photos: 'Photos', filterWorkout: 'Séance', show: 'Afficher', open: 'Ouvrir',
     filterType: 'Type de séance', allWorkouts: 'Toutes les séances', from: 'Du', to: 'Au', sessionDetails: 'Détail de la séance',
     deleteSession: 'Supprimer la séance', deleteConfirm: 'Supprimer cette séance et toutes ses séries ?', duplicateAsWorkout: 'Enregistrer comme nouvelle séance',
     duplicated: 'Séance créée', startedAt: 'Début', durationMin: 'Durée (min)', notFound: 'Cet élément n’existe plus.',
@@ -149,6 +149,32 @@ export const fr: Dict = {
   measurements: {
     weightKg: 'Poids de corps', waist: 'Taille', hips: 'Hanches', chest: 'Poitrine', thighLeft: 'Cuisse gauche', thighRight: 'Cuisse droite',
     armLeft: 'Bras gauche', armRight: 'Bras droit', calfLeft: 'Mollet gauche', calfRight: 'Mollet droit',
+  },
+  cardio: {
+    title: 'Cardio', log: 'Ajouter du cardio', edit: "Modifier l'activité", run: 'Course', ride: 'Vélo', activity: 'Activité', distance: 'Distance',
+    duration: 'Durée', durationHint: 'Minutes, mm:ss ou h:mm:ss', elevation: 'Dénivelé positif (m)', effort: 'Effort (1–10)', pace: 'Allure', speed: 'Vitesse',
+    avgPace: 'Allure moyenne', avgSpeed: 'Vitesse moyenne', aggregateHint: 'Temps total ÷ distance totale.', thisWeek: 'Cette semaine', thisMonth: 'Ce mois-ci',
+    activities_one: '{count} activité', activities_other: '{count} activités', weeklyDistance: 'Distance par semaine', paceTrend: 'Allure par activité',
+    speedTrend: 'Vitesse par activité', records: 'Records', longest: 'La plus longue', bestWeek: 'Meilleure semaine', fastestAround: 'Plus rapide autour de {distance}',
+    fastestHint: 'Comparé uniquement aux activités de distance similaire (±10 %). Aucun temps intermédiaire n’est déduit.', empty: 'Aucune course ni sortie vélo',
+    emptyHint: 'Ajoutez une course ou une sortie vélo pour voir distance, allure et records.', invalid: 'Saisissez une distance et une durée supérieures à zéro.',
+    deleteConfirm: 'Supprimer cette activité ?', all: 'Toutes les activités', totalDistance: 'Distance totale', totalTime: 'Temps total', elevationShort: 'D+',
+    count: 'Activités',
+  },
+  body: {
+    title: 'Corps', log: 'Ajouter des mesures', edit: 'Modifier les mesures', weight: 'Poids de corps', measurements: 'Mensurations', left: 'Gauche', right: 'Droite',
+    custom: 'Mesure personnalisée', customName: 'Nom', addCustom: 'Ajouter une mesure', trend: 'Tendance', rolling: 'Moyenne sur 7 jours', entry: 'Valeur saisie', logged: 'Saisi : {value}', latest: 'Dernière',
+    change: 'Évolution sur la période', empty: 'Aucune mesure', emptyHint: 'Les mesures corporelles sont facultatives. Ne les suivez que si elles vous aident.',
+    neutral: 'Les mesures varient d’un jour à l’autre ; la tendance sur plusieurs semaines est plus parlante qu’une valeur isolée.', deleteConfirm: 'Supprimer cette entrée ?',
+    invalid: 'Saisissez au moins une valeur.', metric: 'Mesure', entries_one: '{count} entrée', entries_other: '{count} entrées',
+  },
+  photos: {
+    title: 'Photos', add: 'Ajouter une photo', edit: 'Modifier la photo', category: 'Pose', categories: { front: 'Face', side: 'Profil', back: 'Dos', other: 'Autre' },
+    empty: 'Aucune photo de progression', emptyHint: 'Les photos restent sur cet appareil. Elles sont redimensionnées et débarrassées des données de lieu et d’appareil.',
+    compare: 'Comparer', compareHint: 'Sélectionnez deux photos à comparer côte à côte.', selected: '{count} sur 2 sélectionnées', clearSelection: 'Effacer',
+    before: 'Avant', after: 'Après', deleteConfirm: 'Supprimer cette photo ?', saving: 'Enregistrement…', quota: "Pas assez d'espace de stockage. Supprimez des photos ou exportez une sauvegarde d'abord.",
+    invalidFile: "Ce fichier n'est pas une image prise en charge.", privacy: 'Privé : stocké uniquement dans ce navigateur et inclus dans votre sauvegarde.', choose: 'Choisir une photo',
+    storage: 'Les photos occupent environ {size}.',
   },
   profile: {
     title: 'Profil', settings: 'Réglages', language: 'Langue', theme: 'Thème', themeSystem: 'Système', themeLight: 'Clair', themeDark: 'Sombre',

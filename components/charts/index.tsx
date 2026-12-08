@@ -6,7 +6,8 @@ import { useApp } from '@/components/app/AppProvider';
 // Charts are loaded on demand so Recharts stays out of the initial bundle.
 // Each chart ships with a screen-reader table of the same data.
 
-export type ChartPoint = { label: string; short: string; value: number; note?: string };
+/** `raw` (optional) is drawn as hollow dots behind the line, e.g. daily values under a rolling average. */
+export type ChartPoint = { label: string; short: string; value: number; raw?: number; note?: string };
 
 const Skeleton = ({ height }: { height: number }) => <div className="animate-pulse rounded-xl bg-surface-2" style={{ height }} />;
 
@@ -22,7 +23,7 @@ function DataTable({ data, format, title }: Pick<Props, 'data' | 'format' | 'tit
     <div className="sr-only">
       <table>
         <caption>{title} — {t('progress.table')}</caption>
-        <tbody>{data.map((d, i) => <tr key={i}><th scope="row">{d.label}</th><td>{format(d.value)}</td></tr>)}</tbody>
+        <tbody>{data.map((d, i) => <tr key={i}><th scope="row">{d.label}</th><td>{format(d.value)}</td>{d.raw !== undefined && <td>{format(d.raw)}</td>}</tr>)}</tbody>
       </table>
     </div>
   );

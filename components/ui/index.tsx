@@ -147,9 +147,10 @@ export const NumberField = forwardRef<HTMLInputElement, InputHTMLAttributes<HTML
   return <input ref={ref} type="text" inputMode={integer ? 'numeric' : 'decimal'} autoComplete="off" className={cn(inputClass, 'num text-center', className)} {...rest} />;
 });
 
-export function Segmented<T extends string | number>({ value, onChange, options, label, size = 'md' }: { value: T; onChange: (v: T) => void; options: { value: T; label: ReactNode }[]; label: string; size?: 'sm' | 'md' }) {
+/** `fit`: each option takes the width of its label (short labels such as 7D / 30D / 1Y never truncate). */
+export function Segmented<T extends string | number>({ value, onChange, options, label, size = 'md', fit }: { value: T; onChange: (v: T) => void; options: { value: T; label: ReactNode }[]; label: string; size?: 'sm' | 'md'; fit?: boolean }) {
   return (
-    <div role="radiogroup" aria-label={label} className="grid w-full gap-1 rounded-xl bg-surface-2 p-1" style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}>
+    <div role="radiogroup" aria-label={label} className={cn('w-full gap-1 rounded-xl bg-surface-2 p-1', fit ? 'flex' : 'grid')} style={fit ? undefined : { gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}>
       {options.map((o) => (
         <button
           key={String(o.value)}
@@ -157,7 +158,7 @@ export function Segmented<T extends string | number>({ value, onChange, options,
           role="radio"
           aria-checked={value === o.value}
           onClick={() => onChange(o.value)}
-          className={cn('truncate rounded-lg font-semibold transition', size === 'md' ? 'min-h-10 px-2 text-sm' : 'min-h-8 px-1 text-xs', value === o.value ? 'bg-surface text-ink shadow-card' : 'text-muted')}
+          className={cn('rounded-lg font-semibold transition', fit ? 'flex-auto whitespace-nowrap' : 'truncate', size === 'md' ? 'min-h-10 px-2 text-sm' : 'min-h-8 px-1 text-xs', value === o.value ? 'bg-surface text-ink shadow-card' : 'text-muted')}
         >
           {o.label}
         </button>

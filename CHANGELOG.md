@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Phase 3 — Cardio, body metrics and photos
+
+- Runs and rides: distance, duration (minutes, mm:ss or h:mm:ss), live pace and speed, elevation, effort, notes; edit and delete.
+- Cardio progress: this week and month with aggregate pace (total time ÷ total distance), distance per week, pace or speed per activity, longest activity, best week and fastest around reference distances (similar distances only, no inferred splits). Running and cycling totals stay separate.
+- Body metrics (optional): body weight, waist, hips, chest, left/right thigh, arm and calf, custom measurements; trend with 7-day rolling average and neutral wording.
+- Progress photos stored as Blobs in IndexedDB, resized to 1600 px and re-encoded (location and camera metadata removed), pose categories, side-by-side comparison, storage usage and quota errors handled.
+- Unified history of workouts, cardio, body entries and photos with filters and paging.
+- Cardio summary on the Progress dashboard; run and ride shortcuts on Train.
+
 ### Phase 2 — Progress and performance
 
 - Progress dashboard: this week / this month with a fair comparison (same elapsed point of the previous period), workouts per week, strength trends, recent records, weekly sets per muscle against editable targets, consistency heatmap and week streak, active goals. Period filter: 7 days to all time.

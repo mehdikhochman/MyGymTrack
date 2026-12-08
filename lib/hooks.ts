@@ -23,3 +23,4 @@ export const useCardio = () => useLiveQuery(() => store().cardio.all(), []);
 export const useBodyMetrics = () => useLiveQuery(() => store().bodyMetrics.all(), []);
 export const useGoals = () => useLiveQuery(() => store().goals.all(), []);
 export const useSchedule = () => useLiveQuery(() => store().schedule.all(), []);
+export const usePhotos = () => useLiveQuery(() => store().photos.all(), []);

@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ChevronRight, Flame, Trophy, TrendingUp } from 'lucide-react';
+import { Bike, ChevronRight, Flame, Footprints, Trophy, TrendingUp } from 'lucide-react';
 import { useApp } from '@/components/app/AppProvider';
 import { Badge, Button, Card, EmptyState, PageHeader, Section, Stat } from '@/components/ui';
 import { BarChart } from '@/components/charts';
@@ -12,7 +12,8 @@ import { formatMetric, formatPR, metricLabelKey } from '@/components/progress/fo
 import { prLabelKey } from '@/components/workout/labels';
 import { addDays, dayKey, rangeStart, startOfWeek, type RangeKey } from '@/lib/domain/dates';
 import { weeklyStreak } from '@/lib/domain/streak';
-import { perWeek } from '@/lib/domain/summary';
+import { perWeek, periodBounds, periodTotals } from '@/lib/domain/summary';
+import { aggregatePace, speed } from '@/lib/domain/cardio';
 import { allRecords, exerciseTrends } from '@/lib/data/progress';
 import { byComparable } from '@/lib/data/training';
 import { sessionExerciseName } from '@/lib/data/names';
@@ -43,7 +44,11 @@ export default function ProgressPage() {
       const monday = addDays(startOfWeek(now), (i - weeks + 1) * 7);
       return { label: f.dateYear(monday), short: f.date(monday), value: counts.get(dayKey(monday)) ?? 0 };
     });
+    const week = periodBounds('week', now);
+    const cardioWeek = periodTotals([], new Map(), cardio, week.from, week.to);
     return {
+      cardioWeek,
+      runPace: aggregatePace(cardio.filter((c) => c.activity === 'run' && (!from || Date.parse(c.date) >= from.getTime()))),
       trends: exerciseTrends(histories, from),
       records: allRecords(histories, from),
       streak: weeklyStreak(activity, prefs.weeklyTarget, now),
@@ -136,6 +141,29 @@ export default function ProgressPage() {
           </Card>
         )}
       </Section>
+
+      {(cardio?.length ?? 0) > 0 && (
+        <Section title={t('cardio.title')}>
+          <div className="grid grid-cols-2 gap-3">
+            {(['run', 'ride'] as const).map((a) => {
+              const w = data.cardioWeek[a];
+              const Icon = a === 'run' ? Footprints : Bike;
+              return (
+                <Link key={a} href={`/history/cardio?activity=${a}`} className="block">
+                  <Card className="h-full space-y-1 hover:bg-surface-2/50">
+                    <p className="flex items-center gap-1.5 text-xs font-medium text-muted"><Icon className="size-4" aria-hidden="true" />{t(`cardio.${a}`)} · {t('progress.thisWeek')}</p>
+                    <p className="num text-xl font-bold">{f.distance(w.distanceKm)}</p>
+                    <p className="num truncate text-xs text-muted">
+                      {tp('cardio.activities', w.count)}{w.count > 0 && ` · ${a === 'run' ? f.pace(aggregatePace([w])) : f.speed(speed(w.distanceKm, w.durationSec))}`}
+                    </p>
+                  </Card>
+                </Link>
+              );
+            })}
+          </div>
+          {data.runPace !== null && <p className="num px-1 text-xs text-muted">{t('cardio.avgPace')} ({t('cardio.run')}): {f.pace(data.runPace)} — {t('cardio.aggregateHint')}</p>}
+        </Section>
+      )}
 
       <Section title={t('progress.muscles')} action={<Link href="/profile/targets" className="text-sm font-medium text-accent-text">{t('progress.editTargets')}</Link>}>
         <MuscleVolume training={training} rangeFrom={from} />

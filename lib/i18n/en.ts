@@ -95,7 +95,7 @@ export const en = {
   },
   history: {
     title: 'History', empty: 'No activity yet', emptyHint: 'Finished workouts, runs, rides, measurements and photos appear here.',
-    allTypes: 'Everything', workouts: 'Workouts', cardio: 'Cardio', body: 'Body', photos: 'Photos', filterWorkout: 'Workout',
+    allTypes: 'All', workouts: 'Workouts', cardio: 'Cardio', body: 'Body', photos: 'Photos', filterWorkout: 'Workout', show: 'Show', open: 'Open',
     filterType: 'Session type', allWorkouts: 'All workouts', from: 'From', to: 'To', sessionDetails: 'Session details',
     deleteSession: 'Delete session', deleteConfirm: 'Delete this session and all its sets?', duplicateAsWorkout: 'Save as new workout',
     duplicated: 'Workout created', startedAt: 'Started', durationMin: 'Duration (min)', notFound: 'This record no longer exists.',
@@ -149,6 +149,32 @@ export const en = {
   measurements: {
     weightKg: 'Body weight', waist: 'Waist', hips: 'Hips', chest: 'Chest', thighLeft: 'Left thigh', thighRight: 'Right thigh',
     armLeft: 'Left arm', armRight: 'Right arm', calfLeft: 'Left calf', calfRight: 'Right calf',
+  },
+  cardio: {
+    title: 'Cardio', log: 'Log cardio', edit: 'Edit activity', run: 'Run', ride: 'Ride', activity: 'Activity', distance: 'Distance',
+    duration: 'Duration', durationHint: 'Minutes, mm:ss or h:mm:ss', elevation: 'Elevation gain (m)', effort: 'Effort (1–10)', pace: 'Pace', speed: 'Speed',
+    avgPace: 'Average pace', avgSpeed: 'Average speed', aggregateHint: 'Total time ÷ total distance.', thisWeek: 'This week', thisMonth: 'This month',
+    activities_one: '{count} activity', activities_other: '{count} activities', weeklyDistance: 'Distance per week', paceTrend: 'Pace per activity',
+    speedTrend: 'Speed per activity', records: 'Records', longest: 'Longest', bestWeek: 'Best week', fastestAround: 'Fastest around {distance}',
+    fastestHint: 'Compared only with activities of similar distance (±10 %). No split times are inferred.', empty: 'No runs or rides yet',
+    emptyHint: 'Log a run or ride to see your distance, pace and records.', invalid: 'Enter a distance and a duration greater than zero.',
+    deleteConfirm: 'Delete this activity?', all: 'All activities', totalDistance: 'Total distance', totalTime: 'Total time', elevationShort: 'elev.',
+    count: 'Activities',
+  },
+  body: {
+    title: 'Body', log: 'Log measurements', edit: 'Edit measurements', weight: 'Body weight', measurements: 'Measurements', left: 'Left', right: 'Right',
+    custom: 'Custom measurement', customName: 'Name', addCustom: 'Add measurement', trend: 'Trend', rolling: '7-day average', entry: 'Logged value', logged: 'Logged: {value}', latest: 'Latest',
+    change: 'Change over the period', empty: 'No measurements yet', emptyHint: 'Body metrics are optional. Log them only if they help you.',
+    neutral: 'Body measurements fluctuate day to day; trends over weeks say more than a single value.', deleteConfirm: 'Delete this entry?',
+    invalid: 'Enter at least one value.', metric: 'Metric', entries_one: '{count} entry', entries_other: '{count} entries',
+  },
+  photos: {
+    title: 'Photos', add: 'Add photo', edit: 'Edit photo', category: 'Pose', categories: { front: 'Front', side: 'Side', back: 'Back', other: 'Other' },
+    empty: 'No progress photos yet', emptyHint: 'Photos stay on this device. They are resized and stripped of location and camera data before saving.',
+    compare: 'Compare', compareHint: 'Select two photos to compare side by side.', selected: '{count} of 2 selected', clearSelection: 'Clear',
+    before: 'Before', after: 'After', deleteConfirm: 'Delete this photo?', saving: 'Saving photo…', quota: 'Not enough storage space on this device. Delete some photos or export a backup first.',
+    invalidFile: 'This file is not a supported image.', privacy: 'Private: stored only in this browser and included in your backup file.', choose: 'Choose photo',
+    storage: 'Photos use about {size}.',
   },
   profile: {
     title: 'Profile', settings: 'Settings', language: 'Language', theme: 'Theme', themeSystem: 'System', themeLight: 'Light', themeDark: 'Dark',

@@ -14,7 +14,7 @@ const RANGE_LABEL = { '7d': 'progress.range7d', '30d': 'progress.range30d', '90d
 
 export function RangePicker({ value, onChange }: { value: RangeKey; onChange: (r: RangeKey) => void }) {
   const { t } = useApp();
-  return <Segmented size="sm" label={t('progress.range')} value={value} onChange={onChange} options={RANGES.map((r) => ({ value: r, label: t(RANGE_LABEL[r]) }))} />;
+  return <Segmented fit size="sm" label={t('progress.range')} value={value} onChange={onChange} options={RANGES.map((r) => ({ value: r, label: t(RANGE_LABEL[r]) }))} />;
 }
 
 /** Change versus the previous period. Neutral wording and colour for decreases: they are information, not failure. */
