@@ -1,6 +1,6 @@
 'use client';
 
-import { CalendarDays, Dumbbell, Lightbulb, Library, Target } from 'lucide-react';
+import { CalendarDays, Database, Dumbbell, Lightbulb, Library, Smartphone, Target } from 'lucide-react';
 import { LinkRow } from '@/components/ui/LinkRow';
 import { useApp } from '@/components/app/AppProvider';
 import { Card, PageHeader, Section, Segmented, Select, Switch } from '@/components/ui';
@@ -79,8 +79,12 @@ export default function Profile() {
         </Card>
       </Section>
 
-      <Section title={t('profile.privacy')}>
-        <Card><p className="text-sm text-muted">{t('profile.privacyText')}</p></Card>
+      <Section title={t('profile.data')}>
+        <Card className="divide-y divide-border p-0">
+          <LinkRow href="/profile/data" icon={<Database className="size-5" />} label={t('profile.data')} hint={t('profile.dataHint')} />
+          <LinkRow href="/profile/install" icon={<Smartphone className="size-5" />} label={t('profile.install')} hint={t('profile.installHint')} />
+        </Card>
+        <p className="px-1 text-xs text-muted">{t('profile.privacyText')}</p>
       </Section>
 
       <p className="pb-4 text-center text-xs text-faint">Progress {process.env.NEXT_PUBLIC_APP_VERSION}</p>

@@ -32,7 +32,7 @@ function DataTable({ data, format, title }: Pick<Props, 'data' | 'format' | 'tit
 export function LineChart(props: Props) {
   return (
     <figure aria-label={props.title} className="relative">
-      <div aria-hidden="true"><LazyLine {...props} /></div>
+      <div aria-hidden="true" inert><LazyLine {...props} /></div>
       <DataTable {...props} />
     </figure>
   );
@@ -41,7 +41,7 @@ export function LineChart(props: Props) {
 export function BarChart(props: Props) {
   return (
     <figure aria-label={props.title} className="relative">
-      <div aria-hidden="true"><LazyBars {...props} /></div>
+      <div aria-hidden="true" inert><LazyBars {...props} /></div>
       <DataTable {...props} />
     </figure>
   );

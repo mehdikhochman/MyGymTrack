@@ -2,11 +2,12 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Dumbbell, History, House, TrendingUp, UserRound } from 'lucide-react';
+import { Dumbbell, History, House, TrendingUp, UserRound, WifiOff } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useApp } from '@/components/app/AppProvider';
 import { cn } from '@/components/ui';
 import { Logo } from './Logo';
+import { useOnline } from '@/lib/browser';
 
 const TABS = [
   { href: '/', key: 'home', icon: House },
@@ -22,8 +23,14 @@ const BARE = ['/onboarding', '/train/active'];
 export function AppShell({ children }: { children: ReactNode }) {
   const path = usePathname();
   const { t } = useApp();
+  const online = useOnline();
+  const offlineBar = !online && (
+    <p role="status" className="sticky top-0 z-30 -mx-4 mb-2 flex items-center justify-center gap-2 bg-surface-2 px-4 py-1.5 text-center text-xs font-medium text-muted lg:-mx-8">
+      <WifiOff className="size-3.5 shrink-0" aria-hidden="true" />{t('common.offline')}
+    </p>
+  );
   const active = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`));
-  if (BARE.some((p) => path === p)) return <main className="mx-auto min-h-dvh w-full max-w-2xl px-4 pt-safe">{children}</main>;
+  if (BARE.some((p) => path === p)) return <main className="mx-auto min-h-dvh w-full max-w-2xl px-4 pt-safe">{offlineBar}{children}</main>;
 
   return (
     <div className="min-h-dvh lg:flex">
@@ -39,7 +46,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           ))}
         </nav>
       </aside>
-      <main className="mx-auto w-full max-w-2xl px-4 pb-28 pt-safe lg:max-w-3xl lg:px-8 lg:pb-12 lg:pt-6">{children}</main>
+      <main className="mx-auto w-full max-w-2xl px-4 pb-28 pt-safe lg:max-w-3xl lg:px-8 lg:pb-12 lg:pt-6">{offlineBar}{children}</main>
       <nav aria-label="Main" className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface/95 backdrop-blur lg:hidden">
         <div className="mx-auto grid max-w-2xl grid-cols-5">
           {TABS.map(({ href, key, icon: Icon }) => (

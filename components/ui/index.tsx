@@ -194,6 +194,7 @@ export function Switch({ checked, onChange, label, description }: { checked: boo
 export function Sheet({ open, onClose, title, children, footer, wide }: { open: boolean; onClose: () => void; title: string; children: ReactNode; footer?: ReactNode; wide?: boolean }) {
   const { t } = useApp();
   const ref = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
@@ -203,6 +204,7 @@ export function Sheet({ open, onClose, title, children, footer, wide }: { open: 
   return (
     <dialog
       ref={ref}
+      aria-labelledby={titleId}
       onClose={onClose}
       onCancel={(e) => { e.preventDefault(); onClose(); }}
       onClick={(e) => { if (e.target === ref.current) onClose(); }}
@@ -214,7 +216,7 @@ export function Sheet({ open, onClose, title, children, footer, wide }: { open: 
       {open && (
         <div className="flex max-h-[92dvh] flex-col">
           <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3">
-            <h2 className="truncate text-lg font-semibold">{title}</h2>
+            <h2 id={titleId} className="truncate text-lg font-semibold">{title}</h2>
             <Button variant="ghost" size="icon" onClick={onClose} aria-label={t('common.close')}><X className="size-5" /></Button>
           </div>
           <div className="flex-1 overflow-y-auto px-4 py-4">{children}</div>

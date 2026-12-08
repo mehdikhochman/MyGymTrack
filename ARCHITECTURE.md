@@ -44,7 +44,17 @@ All records are validated by Zod schemas in `lib/db/types.ts` (also used to vali
 
 ## Offline
 
-`public/sw.js` precaches app routes and the static assets they reference. Navigations are network-first with cache fallback; static assets are cache-first. A new version waits until the user taps "Update"; data in IndexedDB is never touched by updates.
+`public/sw.js` precaches app routes and the static assets they reference. Navigations are network-first with cache fallback; static assets are cache-first. A new version waits until the user taps "Update" (the page reloads only then, never on the first install); data in IndexedDB is never touched by updates. `beforeinstallprompt` is captured for the Install button on `/profile/install`, with manual instructions for iOS, Android and desktop. An offline status bar appears when the connection drops. `tests/e2e/offline.spec.ts` logs a workout with the network disabled and reloads.
+
+## Backup, import and export
+
+- **JSON backup** (`lib/data/backup.ts`): `{ format: 'progress-backup', version, schemaVersion, exportedAt, data }`, photos as base64. Restoring parses and validates the whole file first (Zod schemas, unique IDs, sets that point to an existing session, newer-version check), decodes photos, then writes in one Dexie transaction: either everything is restored or nothing changes. *Merge* adds records whose ID is not on the device (re-importing the same file never duplicates) and keeps settings; *replace* clears every table first, and the UI offers to download a backup of the device before confirming.
+- **CSV** (`lib/data/csv.ts`): `workouts.csv`, `sets.csv`, `cardio.csv`, `body_metrics.csv`, zipped with JSZip. UTF-8 with BOM, CRLF, RFC 4180 quoting; text starting with `= + - @` gets a leading apostrophe so spreadsheets never evaluate it. Import accepts these files (or the ZIP), detects the type from the header, accepts semicolon/decimal-comma files, matches exercises by ID or name (creating custom ones otherwise), validates each row and reports invalid rows. Duplicates are detected by ID or by natural key (session start + name, activity + minute + distance + duration, day + values).
+- **Data screen** (`/profile/data`): storage estimate, `navigator.storage.persist()`, sample data add/remove (records flagged `demo: true`), reset preferences, delete everything (typed confirmation).
+
+## Accessibility
+
+Semantic landmarks and headings, labelled controls and dialogs (`<dialog>` with `aria-labelledby`), 44 px targets, visible focus, reduced motion respected. Charts are hidden from assistive technology and duplicated as data tables. `tests/e2e/a11y.spec.ts` runs axe (WCAG 2.1 A/AA) on every main screen in light and dark themes. Base CSS lives in `@layer base` so utility colours always win.
 
 ## Internationalisation
 

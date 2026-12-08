@@ -15,7 +15,8 @@ No account, no server, no tracking. Everything lives in your browser's IndexedDB
 - **Progress** — strength charts, estimated 1RM (Epley), personal records, weekly sets per muscle against targets, summaries, consistency heatmap and streak, goals.
 - **Cardio, body metrics and photos** — runs and rides with pace and speed, body measurements, private progress photos stored on device.
 - **Planning and insights** — weekly schedule, progressive overload suggestions, cautious plateau detection, recovery reminders.
-- **Your data** — JSON backup and restore (photos included), CSV export, storage overview.
+- **Your data** — versioned JSON backup and restore (photos included, merge or replace, validated and transactional), CSV export (ZIP, spreadsheet-safe, UTF-8) and import with duplicate detection, storage overview, protected storage, sample data, reset.
+- **Installable and offline** — PWA with install instructions, offline app shell, update banner that never touches your data.
 - English and French, kg/lb, km/mi, cm/in, light and dark themes.
 
 ## Getting started
@@ -33,18 +34,26 @@ npm run dev        # http://localhost:3000
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript, strict |
 | `npm test` | Unit tests (Vitest + fake IndexedDB) |
-| `npm run test:e2e` | End-to-end tests (Playwright, builds must exist: run `npm run build` first) |
+| `npm run test:e2e` | End-to-end tests (Playwright, mobile viewport, against the production build: run `npm run build` first) |
+| `npm run check` | Typecheck, lint, unit tests and build in one go |
+| `npm run test:all` | Unit tests, build, then end-to-end tests (including accessibility and offline checks) |
 | `npm run icons` | Regenerate PNG app icons from the SVG logo |
 
 Playwright uses its bundled Chromium. To point it at another binary, set `PW_CHROMIUM_PATH`.
 
 ## Deploying
 
-The app is a static Next.js build with no server code or environment variables. On Vercel (free tier), import the repository and keep the defaults: framework Next.js, build `npm run build`.
+The app is a static Next.js build with no server code, database or environment variables.
+
+1. Push the repository to GitHub.
+2. On Vercel (Hobby, free), choose **Add New → Project**, import the repository and keep the defaults (framework Next.js, build `npm run build`, output detected automatically).
+3. Every push to the production branch deploys a new version. The version (package version + commit) names the offline cache, so installed apps pick up the update and show an "Update" banner; IndexedDB data is untouched.
+
+Security headers and the `no-cache` rule for `/sw.js` are set in `next.config.ts`.
 
 ## Privacy
 
-Data never leaves the device unless you export it. There is no analytics and no external API. Clearing the browser's site data deletes everything, so keep a backup (Profile → Data).
+Data never leaves the device unless you export it. There is no analytics and no external API. Clearing the browser's site data deletes everything, so keep a backup (Profile → Data & privacy). Photos are resized and stripped of location and camera metadata before being stored.
 
 ## Documentation
 

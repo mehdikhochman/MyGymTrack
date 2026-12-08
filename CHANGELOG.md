@@ -1,6 +1,16 @@
 # Changelog
 
-## Unreleased
+## 1.0.0 — 2026-12-08
+
+### Phase 5 — Offline, data portability and release
+
+- Data & privacy screen: JSON backup (versioned, photos included) and restore with preview, merge or replace, validation and a single transaction; offer to back up the device before replacing; last backup date and reminder frequency.
+- CSV export as a ZIP (workouts, sets, cardio, body metrics; UTF-8 with BOM, formula-safe) and CSV import (Progress files or the ZIP, edited copies, semicolon/decimal-comma files) with preview, duplicate detection and per-row validation.
+- Storage usage and quota, record counts, photo size, protected (persistent) storage request, sample data add/remove, reset preferences, delete all data with typed confirmation, privacy explanations.
+- Install page: one-tap install where the browser supports it, instructions for iOS, Android and desktop, offline readiness and update explanation. Offline status bar.
+- Fixes: the first service-worker install no longer reloads the page (it could swallow a tap during onboarding); button text colours were overridden by an unlayered base rule (dark-mode primary buttons had light text on green); faint text now meets AA contrast; charts no longer contain focusable elements inside hidden regions; dialogs are labelled by their title; ambiguous "Workouts" labels split into saved and logged workouts.
+- Tests: backup round-trip, merge without duplicates, invalid backups, failed restore leaves data untouched, CSV escaping/parsing/import, sample data span; end-to-end backup → delete → restore, CSV import, settings and exercise creation, offline logging, axe accessibility audit in light and dark.
+- `npm run check` and `npm run test:all` scripts; deployment guide for Vercel.
 
 ### Phase 4 — Planning and coaching
 
