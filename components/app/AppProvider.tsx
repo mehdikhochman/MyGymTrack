@@ -13,10 +13,12 @@ import { makeFormat, type Format } from '@/lib/i18n/format';
 
 type Toast = { id: number; text: string; action?: { label: string; run: () => void } };
 
+export type TFn = (key: TKey, vars?: Vars) => string;
+
 type AppContext = {
   prefs: Preferences;
   lang: 'en' | 'fr';
-  t: (key: TKey, vars?: Vars) => string;
+  t: TFn;
   tp: (key: PluralKey, count: number, vars?: Vars) => string;
   f: Format;
   setPrefs: (patch: Partial<Preferences>) => Promise<void>;

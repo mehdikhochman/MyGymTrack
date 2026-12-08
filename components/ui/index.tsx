@@ -157,7 +157,7 @@ export function Segmented<T extends string | number>({ value, onChange, options,
           role="radio"
           aria-checked={value === o.value}
           onClick={() => onChange(o.value)}
-          className={cn('truncate rounded-lg px-2 font-semibold transition', size === 'md' ? 'min-h-10 text-sm' : 'min-h-8 text-xs', value === o.value ? 'bg-surface text-ink shadow-card' : 'text-muted')}
+          className={cn('truncate rounded-lg font-semibold transition', size === 'md' ? 'min-h-10 px-2 text-sm' : 'min-h-8 px-1 text-xs', value === o.value ? 'bg-surface text-ink shadow-card' : 'text-muted')}
         >
           {o.label}
         </button>

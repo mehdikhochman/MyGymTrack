@@ -191,6 +191,9 @@ export const goalSchema = z.object({
   id,
   type: z.enum(GOAL_TYPES),
   exerciseId: id.optional(),
+  // Strength goals: which weight convention to compare (defaults to the exercise's default), and for rep goals the weight.
+  convention: z.enum(CONVENTIONS).optional(),
+  weightKg: z.number().min(0).max(2000).optional(),
   measurement: z.enum(MEASUREMENTS).optional(),
   // Distance goals: per week or in a single activity. Pace goals: over at least this distance.
   scope: z.enum(['weekly', 'single']).optional(),

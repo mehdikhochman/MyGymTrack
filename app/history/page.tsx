@@ -2,12 +2,14 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ChevronRight, History as HistoryIcon } from 'lucide-react';
+import { ChevronRight, History as HistoryIcon, Trophy } from 'lucide-react';
 import { useApp } from '@/components/app/AppProvider';
 import { Badge, Card, EmptyState, Field, Input, PageHeader, Select } from '@/components/ui';
 import { SESSION_TYPES } from '@/lib/db/types';
 import { sessionTotals } from '@/lib/domain/calc';
 import { useTemplates, useTraining } from '@/lib/hooks';
+import { allRecords } from '@/lib/data/progress';
+import { byComparable } from '@/lib/data/training';
 
 export default function HistoryPage() {
   const { t, f } = useApp();
@@ -25,6 +27,11 @@ export default function HistoryPage() {
     && (!to || s.startedAt < new Date(`${to}T23:59:59.999`).toISOString())), [training, workout, type, from, to]);
 
   // Group by month for scanning long histories.
+  const prCount = useMemo(() => {
+    const m = new Map<string, number>();
+    if (training) for (const { pr } of allRecords(byComparable(training).values())) m.set(pr.sessionId, (m.get(pr.sessionId) ?? 0) + 1);
+    return m;
+  }, [training]);
   const groups = useMemo(() => {
     const out: { month: string; items: typeof sessions }[] = [];
     for (const s of sessions) {
@@ -73,6 +80,7 @@ export default function HistoryPage() {
                     <div className="flex items-center gap-2">
                       <span className="truncate font-semibold">{s.name || t('train.emptyWorkout')}</span>
                       <Badge>{t(`sessionType.${s.type}`)}</Badge>
+                      {(prCount.get(s.id) ?? 0) > 0 && <Badge tone="accent"><Trophy className="size-3" aria-hidden="true" />{prCount.get(s.id)} {t('workout.pr')}</Badge>}
                       {s.demo && <Badge tone="info">{t('common.demo')}</Badge>}
                     </div>
                     <div className="text-xs text-muted">

@@ -1,6 +1,6 @@
 'use client';
 
-import { Library } from 'lucide-react';
+import { Dumbbell, Library, Target } from 'lucide-react';
 import { LinkRow } from '@/components/ui/LinkRow';
 import { useApp } from '@/components/app/AppProvider';
 import { Card, PageHeader, Section, Segmented, Select, Switch } from '@/components/ui';
@@ -18,6 +18,8 @@ export default function Profile() {
       <Section title={t('profile.training')}>
         <Card className="divide-y divide-border p-0">
           <LinkRow href="/profile/exercises" icon={<Library className="size-5" />} label={t('profile.exerciseLibrary')} />
+          <LinkRow href="/profile/goals" icon={<Target className="size-5" />} label={t('profile.goals')} />
+          <LinkRow href="/profile/targets" icon={<Dumbbell className="size-5" />} label={t('profile.muscleTargets')} hint={t('profile.secondaryWeight')} />
         </Card>
       </Section>
 

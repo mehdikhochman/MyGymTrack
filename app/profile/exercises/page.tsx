@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Archive, ArchiveRestore, ArrowLeft, Pencil, Plus } from 'lucide-react';
+import Link from 'next/link';
+import { Archive, ArchiveRestore, ArrowLeft, Pencil, Plus, TrendingUp } from 'lucide-react';
 import { useApp } from '@/components/app/AppProvider';
 import { Badge, Button, Card, PageHeader, Switch } from '@/components/ui';
 import { ExerciseFilters, useExerciseSearch } from '@/components/exercises/ExercisePicker';
@@ -40,6 +41,7 @@ export default function ExerciseLibrary() {
               </div>
               <div className="truncate text-xs text-muted">{t(`muscles.${e.primaryMuscle}`)} · {t(`equipment.${e.equipment}`)} · {t(`convention.${e.defaultConvention}`)}</div>
             </div>
+            <Link href={`/progress/exercise?id=${e.id}`} aria-label={t('exercises.viewProgress')} className="inline-flex size-11 items-center justify-center rounded-xl text-muted hover:bg-surface-2"><TrendingUp className="size-4" /></Link>
             <Button variant="ghost" size="icon" aria-label={t('common.edit')} onClick={() => setEditing(e)}><Pencil className="size-4" /></Button>
             <Button variant="ghost" size="icon" aria-label={e.archived ? t('common.unarchive') : t('common.archive')} onClick={() => setExerciseArchived(e.id, !e.archived)}>
               {e.archived ? <ArchiveRestore className="size-4" /> : <Archive className="size-4" />}

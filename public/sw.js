@@ -9,7 +9,7 @@ const CACHE = `progress-${VERSION}`;
 const ROUTES = [
   '/', '/onboarding', '/train', '/train/active', '/train/edit', '/train/summary',
   '/progress', '/progress/exercise', '/history', '/history/session', '/history/cardio', '/history/body', '/history/photos',
-  '/profile', '/profile/exercises', '/profile/schedule', '/profile/goals', '/profile/data', '/profile/install',
+  '/profile', '/profile/exercises', '/profile/schedule', '/profile/goals', '/profile/targets', '/profile/data', '/profile/install',
 ];
 const STATIC = ['/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/icon-maskable-512.png', '/apple-touch-icon.png'];
 
