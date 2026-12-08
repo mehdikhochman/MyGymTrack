@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Addresses from the previous MyGymTrack app (`/seance`, `/progres`, `/reglages`, `/exercices`, `/login`…) redirect to the matching Progress screen instead of a 404.
+
 ## 1.0.0 — 2026-12-08
 
 ### Phase 5 — Offline, data portability and release
