@@ -12,3 +12,18 @@ export async function updatePrefs(patch: Partial<Preferences>) {
   const cur = await getPrefs();
   await store().prefs.put({ ...cur, ...patch, id: 'prefs' });
 }
+
+/** Prefix of `dismissed` entries that turn progression suggestions off for one exercise. */
+export const NO_SUGGEST = 'nosugg:';
+
+/** Remembers a dismissed item (insight, reminder, suggestion). Oldest one-off entries are dropped past the limit. */
+export async function addDismissed(key: string) {
+  const cur = await getPrefs();
+  if (cur.dismissed.includes(key)) return;
+  let list = [...cur.dismissed, key];
+  while (list.length > 500) {
+    const i = list.findIndex((d) => !d.startsWith(NO_SUGGEST));
+    list = list.filter((_, j) => j !== (i === -1 ? 0 : i));
+  }
+  await updatePrefs({ dismissed: list });
+}

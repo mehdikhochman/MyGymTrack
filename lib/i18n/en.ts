@@ -46,6 +46,7 @@ export const en = {
     privacy: 'Everything is stored locally in your browser. Export a backup from Profile from time to time.',
   },
   home: {
+    moveTomorrow: 'Move to tomorrow', movedFrom: 'Moved from {day}', done: 'Done', recoveryTitle: 'Recently trained', recoveryItem: '{muscle}: {sets} sets, {hours} h ago', recoveryHint: 'For information: you can plan other muscle groups or a lighter session.', editSchedule: 'Edit schedule', planWeek: 'Plan your week', planWeekHint: 'Add workouts, runs and rest days to see what to do each day.', anyWorkout: 'Any workout', log: 'Log', viewAll: 'View all',
     greetingMorning: 'Good morning', greetingAfternoon: 'Good afternoon', greetingEvening: 'Good evening',
     todayPlan: "Today's plan", restDay: 'Rest day', restDayHint: 'Recovery is part of training.', nothingPlanned: 'Nothing planned today',
     nothingPlannedHint: 'Start any workout or log a run or ride.', startWorkout: 'Start workout', resumeWorkout: 'Resume workout',
@@ -54,7 +55,7 @@ export const en = {
     recentPR: 'Recent record', insight: 'Insight', goals: 'Goals', chooseWorkout: 'Choose a workout', logCardio: 'Log cardio',
     emptyTitle: 'Your first workout starts here', emptyText: 'Pick a workout template or create your own.', planned: 'Planned',
     skipToday: 'Skip today', skipped: 'Skipped', unskip: 'Restore', backupReminder: "You haven't backed up your data for {days} days.",
-    backupNow: 'Back up now', demoBanner: 'You are viewing demo data.', removeDemo: 'Remove demo data',
+    backupNow: 'Back up now', backupNever: 'You have not backed up your data yet. A backup file protects it if this browser data is cleared.', demoBanner: 'You are viewing demo data.', removeDemo: 'Remove demo data',
   },
   train: {
     title: 'Train', workouts: 'Workouts', newWorkout: 'New workout', emptyWorkout: 'Empty workout', emptyWorkoutHint: 'Add exercises as you go.',
@@ -71,6 +72,7 @@ export const en = {
     nameRequired: 'Give your workout a name.',
   },
   workout: {
+    dismissSuggestion: 'Dismiss suggestion', noSuggestExercise: 'Stop suggesting for this exercise', suggestionsOffFor: 'Suggestions turned off for {name}.',
     finish: 'Finish', discard: 'Discard workout', discardConfirm: 'Discard this workout? Logged sets will be deleted.',
     elapsed: 'Elapsed', set: 'Set', previous: 'Previous', weight: 'Weight', reps: 'Reps', rir: 'RIR', rirHint: 'Reps in reserve (optional)',
     duration: 'Time', addSet: 'Add set', removeSet: 'Remove set', completeSet: 'Complete set', undoSet: 'Undo set',
@@ -175,6 +177,24 @@ export const en = {
     before: 'Before', after: 'After', deleteConfirm: 'Delete this photo?', saving: 'Saving photo…', quota: 'Not enough storage space on this device. Delete some photos or export a backup first.',
     invalidFile: 'This file is not a supported image.', privacy: 'Private: stored only in this browser and included in your backup file.', choose: 'Choose photo',
     storage: 'Photos use about {size}.',
+  },
+  insights: {
+    records_week_one: '{count} new record this week. Nice work.', records_week_other: '{count} new records this week. Nice work.',
+    target_met: 'Weekly target reached. Streak: {streak} weeks.', streak_at_risk_one: '{remaining} more session this week keeps your {streak}-week streak going.',
+    streak_at_risk_other: '{remaining} more sessions this week keep your {streak}-week streak going.',
+    plateau: 'No progress on {exercise} over your last {sessions} {type} sessions. That can be normal; small changes to reps, rest or recovery may help.',
+    muscle_low: '{muscle}: {sets} of {min} planned weekly sets so far.', first_steps: 'Log your first workout: trends and records start from there.',
+    plateauTitle: 'Possible plateau', open: 'Open',
+  },
+  schedule: {
+    title: 'Weekly schedule', add: 'Add', addTo: 'Add to {day}', edit: 'Edit plan', kind: 'Type', workout: 'Workout', cardio: 'Cardio', rest: 'Rest day',
+    time: 'Time', template: 'Workout', sessionType: 'Session type', activity: 'Activity', empty: 'Nothing planned', anyWorkout: 'Any workout',
+    perWeek_one: '{count} session planned per week', perWeek_other: '{count} sessions planned per week', deleteConfirm: 'Remove from the schedule?',
+    active: 'Active', paused: 'Paused', hint: 'Plan a regular week. You can skip or move a day from Home without changing the plan.', noTime: 'Any time',
+  },
+  coaching: {
+    title: 'Coaching', hint: 'Simple rules based on your own logs. Suggestions are never applied automatically.', incrementsHint: 'Smallest weight jump suggested for each type of equipment.',
+    disabled: 'Suggestions turned off for', enable: 'Turn on again', none: 'Suggestions are on for every exercise.',
   },
   profile: {
     title: 'Profile', settings: 'Settings', language: 'Language', theme: 'Theme', themeSystem: 'System', themeLight: 'Light', themeDark: 'Dark',

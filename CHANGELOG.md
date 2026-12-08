@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### Phase 4 — Planning and coaching
+
+- Weekly schedule (Monday to Sunday): workouts from a template or any workout, runs and rides, optional time, active toggle. Skip a planned day or move it to tomorrow from Home without changing the regular plan; restore at any time.
+- Home command center: today's plan with start/log, skip, move and restore; this week against the target and week streak; one insight at a time; recovery reminder; latest record; two active goals; last session; backup reminder.
+- Progression suggestions from the last comparable session (same exercise, weight convention and session type), using target reps and RIR, with configurable increments per equipment type. Suggestions are never applied automatically: accept, adjust, dismiss for this session, or turn off per exercise.
+- Plateau detection: at least 3 comparable sessions of the same type with no improvement in estimated 1RM, top weight or reps; shown on the exercise page with cautious wording.
+- Recovery reminders for muscle groups trained hard in the last 48 hours (dismissible, can be turned off).
+- Deterministic insights: records this week, streak at risk, weekly target met, plateau, low-volume muscle, first steps.
+- Coaching settings page; schedule and coaching linked from Profile.
+
 ### Phase 3 — Cardio, body metrics and photos
 
 - Runs and rides: distance, duration (minutes, mm:ss or h:mm:ss), live pace and speed, elevation, effort, notes; edit and delete.

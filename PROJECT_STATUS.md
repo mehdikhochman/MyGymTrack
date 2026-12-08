@@ -5,15 +5,15 @@
 | 1 | Foundation, onboarding, library, templates, logging, rest timer, history | Done |
 | 2 | Progress dashboard, exercise pages, PRs, muscle volume, consistency, goals | Done |
 | 3 | Cardio, body metrics, progress photos, unified history | Done |
-| 4 | Schedule, Home command center, suggestions, plateaus, recovery, insights | In progress |
-| 5 | Offline polish, backup/restore, CSV, data management, tests, docs | Not started |
+| 4 | Schedule, Home command center, suggestions, plateaus, recovery, insights | Done |
+| 5 | Offline polish, backup/restore, CSV, data management, tests, docs | In progress |
 
-## Checks (latest: Phase 3)
+## Checks (latest: Phase 4)
 
 - `npm run typecheck` — clean
 - `npm run lint` — clean
-- `npm test` — 63 unit tests passing (units, calculations, workouts, migrations, records, muscle totals, streaks, summaries, goals, pace/speed, cardio totals and records, body trends, storage)
-- `npm run test:e2e` — workout flow; progress dashboard, exercise page and goal creation; cardio logging and editing; body metrics and photo upload
+- `npm test` — 83 unit tests passing (units, calculations, workouts, migrations, records, muscle totals, streaks, summaries, goals, pace/speed, cardio totals and records, body trends, storage, suggestions, plateaus, recovery, schedule overrides, insights)
+- `npm run test:e2e` — workout flow; progress dashboard, exercise page and goal creation; cardio logging and editing; body metrics and photo upload; schedule, skip and restore from Home
 - `npm run build` — all routes static
 
 ## Known limitations

@@ -3,7 +3,7 @@
 import { Suspense, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { ArrowLeft, Trophy } from 'lucide-react';
+import { ArrowLeft, Lightbulb, Trophy } from 'lucide-react';
 import { useApp } from '@/components/app/AppProvider';
 import { Badge, Button, Card, EmptyState, PageHeader, Section, Segmented, Select } from '@/components/ui';
 import { LineChart, type ChartPoint } from '@/components/charts';
@@ -13,6 +13,7 @@ import { prLabelKey } from '@/components/workout/labels';
 import { SESSION_TYPES, type SessionType } from '@/lib/db/types';
 import { rangeStart, type RangeKey } from '@/lib/domain/dates';
 import { detectRecords } from '@/lib/domain/records';
+import { detectPlateau } from '@/lib/domain/plateau';
 import { headlineMetric, metricsFor, metricValue, type Metric } from '@/lib/data/progress';
 import { byComparable } from '@/lib/data/training';
 import { sessionExerciseName } from '@/lib/data/names';
@@ -77,11 +78,23 @@ function ExerciseProgress() {
   const prsBySession = new Map<string, string[]>();
   for (const pr of records.prs) if (pr.scope === 'overall') prsBySession.set(pr.sessionId, [...(prsBySession.get(pr.sessionId) ?? []), t(prLabelKey(pr.kind))]);
   const best = records.best;
+  const plateauType = type === 'all' ? history.perfs.at(-1)?.type : type;
+  const plateau = plateauType ? detectPlateau(history.perfs, plateauType, ex.tracking) : null;
   const bestRows = [...best.reps.entries()].filter(([w]) => w > 0).sort((a, b) => b[0] - a[0]).slice(0, 8);
 
   return (
     <div className="space-y-6">
       <PageHeader back={back} title={name} subtitle={`${t(`muscles.${ex.primaryMuscle}`)} · ${conv}`} />
+
+      {plateau && (
+        <Card className="flex items-start gap-3">
+          <Lightbulb className="mt-0.5 size-5 shrink-0 text-accent-text" aria-hidden="true" />
+          <div className="min-w-0 flex-1">
+            <p className="font-medium">{t('insights.plateauTitle')}</p>
+            <p className="text-sm text-muted">{t('insights.plateau', { exercise: name, sessions: plateau.sessions, type: t(`sessionType.${plateau.type}`).toLowerCase() })}</p>
+          </div>
+        </Card>
+      )}
 
       {others.length > 0 && (
         <Card className="space-y-2">

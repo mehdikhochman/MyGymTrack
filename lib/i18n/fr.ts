@@ -46,6 +46,7 @@ export const fr: Dict = {
     privacy: 'Tout est stocké localement dans votre navigateur. Exportez une sauvegarde depuis le Profil de temps en temps.',
   },
   home: {
+    moveTomorrow: 'Déplacer à demain', movedFrom: 'Déplacé depuis {day}', done: 'Fait', recoveryTitle: 'Entraîné récemment', recoveryItem: '{muscle} : {sets} séries, il y a {hours} h', recoveryHint: 'Pour information : vous pouvez prévoir d’autres groupes musculaires ou une séance plus légère.', editSchedule: 'Modifier le planning', planWeek: 'Planifiez votre semaine', planWeekHint: 'Ajoutez séances, courses et jours de repos pour savoir quoi faire chaque jour.', anyWorkout: 'Séance libre', log: 'Ajouter', viewAll: 'Tout voir',
     greetingMorning: 'Bonjour', greetingAfternoon: 'Bon après-midi', greetingEvening: 'Bonsoir',
     todayPlan: 'Au programme aujourd’hui', restDay: 'Jour de repos', restDayHint: 'La récupération fait partie de l’entraînement.', nothingPlanned: 'Rien de prévu aujourd’hui',
     nothingPlannedHint: 'Lancez une séance ou notez une course ou une sortie vélo.', startWorkout: 'Commencer la séance', resumeWorkout: 'Reprendre la séance',
@@ -54,7 +55,7 @@ export const fr: Dict = {
     recentPR: 'Record récent', insight: 'À noter', goals: 'Objectifs', chooseWorkout: 'Choisir une séance', logCardio: 'Noter du cardio',
     emptyTitle: 'Votre première séance commence ici', emptyText: 'Choisissez un modèle de séance ou créez le vôtre.', planned: 'Prévu',
     skipToday: 'Passer aujourd’hui', skipped: 'Passé', unskip: 'Rétablir', backupReminder: 'Aucune sauvegarde depuis {days} jours.',
-    backupNow: 'Sauvegarder', demoBanner: 'Vous consultez des données de démonstration.', removeDemo: 'Supprimer la démo',
+    backupNow: 'Sauvegarder', backupNever: 'Vous n’avez encore jamais sauvegardé vos données. Un fichier de sauvegarde les protège si les données du navigateur sont effacées.', demoBanner: 'Vous consultez des données de démonstration.', removeDemo: 'Supprimer la démo',
   },
   train: {
     title: 'Entraînement', workouts: 'Séances', newWorkout: 'Nouvelle séance', emptyWorkout: 'Séance libre', emptyWorkoutHint: 'Ajoutez les exercices au fur et à mesure.',
@@ -71,6 +72,7 @@ export const fr: Dict = {
     nameRequired: 'Donnez un nom à la séance.',
   },
   workout: {
+    dismissSuggestion: 'Masquer la suggestion', noSuggestExercise: 'Ne plus suggérer pour cet exercice', suggestionsOffFor: 'Suggestions désactivées pour {name}.',
     finish: 'Terminer', discard: 'Abandonner la séance', discardConfirm: 'Abandonner cette séance ? Les séries notées seront supprimées.',
     elapsed: 'Durée', set: 'Série', previous: 'Précédent', weight: 'Poids', reps: 'Rép.', rir: 'RIR', rirHint: 'Répétitions en réserve (facultatif)',
     duration: 'Temps', addSet: 'Ajouter une série', removeSet: 'Supprimer la série', completeSet: 'Valider la série', undoSet: 'Annuler la série',
@@ -175,6 +177,24 @@ export const fr: Dict = {
     before: 'Avant', after: 'Après', deleteConfirm: 'Supprimer cette photo ?', saving: 'Enregistrement…', quota: "Pas assez d'espace de stockage. Supprimez des photos ou exportez une sauvegarde d'abord.",
     invalidFile: "Ce fichier n'est pas une image prise en charge.", privacy: 'Privé : stocké uniquement dans ce navigateur et inclus dans votre sauvegarde.', choose: 'Choisir une photo',
     storage: 'Les photos occupent environ {size}.',
+  },
+  insights: {
+    records_week_one: '{count} nouveau record cette semaine. Bravo.', records_week_other: '{count} nouveaux records cette semaine. Bravo.',
+    target_met: 'Objectif hebdomadaire atteint. Série : {streak} semaines.', streak_at_risk_one: 'Encore {remaining} séance cette semaine pour prolonger votre série de {streak} semaines.',
+    streak_at_risk_other: 'Encore {remaining} séances cette semaine pour prolonger votre série de {streak} semaines.',
+    plateau: 'Pas de progrès sur {exercise} lors de vos {sessions} dernières séances {type}. C’est parfois normal ; de petits ajustements de reps, de repos ou de récupération peuvent aider.',
+    muscle_low: '{muscle} : {sets} séries sur {min} prévues cette semaine.', first_steps: 'Enregistrez votre première séance : tendances et records partent de là.',
+    plateauTitle: 'Plateau possible', open: 'Ouvrir',
+  },
+  schedule: {
+    title: 'Planning de la semaine', add: 'Ajouter', addTo: 'Ajouter au {day}', edit: 'Modifier', kind: 'Type', workout: 'Séance', cardio: 'Cardio', rest: 'Jour de repos',
+    time: 'Heure', template: 'Séance', sessionType: 'Type de séance', activity: 'Activité', empty: 'Rien de prévu', anyWorkout: 'Séance libre',
+    perWeek_one: '{count} séance prévue par semaine', perWeek_other: '{count} séances prévues par semaine', deleteConfirm: 'Retirer du planning ?',
+    active: 'Actif', paused: 'En pause', hint: 'Planifiez une semaine type. Depuis l’accueil, vous pouvez sauter ou déplacer un jour sans modifier le planning.', noTime: 'Quand vous voulez',
+  },
+  coaching: {
+    title: 'Coaching', hint: 'Des règles simples basées sur vos propres données. Les suggestions ne sont jamais appliquées automatiquement.', incrementsHint: 'Plus petit saut de charge suggéré pour chaque type d’équipement.',
+    disabled: 'Suggestions désactivées pour', enable: 'Réactiver', none: 'Les suggestions sont actives pour tous les exercices.',
   },
   profile: {
     title: 'Profil', settings: 'Réglages', language: 'Langue', theme: 'Thème', themeSystem: 'Système', themeLight: 'Clair', themeDark: 'Sombre',

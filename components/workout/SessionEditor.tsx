@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { ArrowDown, ArrowUp, MoreHorizontal, Plus, RefreshCw, SkipForward, Trash2, Trophy } from 'lucide-react';
+import { ArrowDown, ArrowUp, MoreHorizontal, Plus, RefreshCw, SkipForward, Trash2, Trophy, X, Lightbulb } from 'lucide-react';
 import { useApp } from '@/components/app/AppProvider';
 import { Badge, Button, Card, Field, Input, Select, Sheet, Textarea, cn } from '@/components/ui';
 import { ExercisePicker } from '@/components/exercises/ExercisePicker';
@@ -16,6 +16,7 @@ import {
   addExercise, addSet, completeSet, moveExercise, removeExercise, replaceExercise, updateSession, updateSessionExercise, updateSet,
 } from '@/lib/data/workouts';
 import { useExercises, useSession, useTraining } from '@/lib/hooks';
+import { addDismissed, NO_SUGGEST } from '@/lib/data/prefs';
 import { SetRow } from './SetRow';
 import { startRest } from './rest';
 import { unlockAudio } from './RestTimer';
@@ -74,7 +75,9 @@ function ExerciseBlock({ session, ex, order, live, sets, prior, mode, expanded, 
   const current = performanceOf(session, ex, sets);
   const records = recordsAgainst(prior, current, ex.tracking);
   const sameType = previous?.source === 'same' ? previous.perf : null;
+  const dismissKey = `sugg:${session.id}:${order}`;
   const suggestion = mode === 'active' && prefs.suggestions && sameType
+    && !prefs.dismissed.includes(dismissKey) && !prefs.dismissed.includes(NO_SUGGEST + ex.exerciseId)
     ? suggestNext(sameType.sets, { repMin: ex.repMin, repMax: ex.repMax }, prefs.increments[ex.equipment] ?? 2.5, ex.tracking)
     : null;
   const incompatible = live && ex.convention !== live.defaultConvention;
@@ -154,6 +157,7 @@ function ExerciseBlock({ session, ex, order, live, sets, prior, mode, expanded, 
         <div className="flex items-center gap-2 rounded-xl bg-info-soft px-3 py-2 text-sm text-info">
           <span className="min-w-0 flex-1"><span className="font-semibold">{t('workout.suggested')} · </span>{suggestionText}</span>
           <Button size="sm" variant="ghost" className="text-info" onClick={applySuggestion}>{t('workout.useSuggestion')}</Button>
+          <Button size="icon" variant="ghost" className="text-info" aria-label={t('workout.dismissSuggestion')} onClick={() => void addDismissed(dismissKey)}><X className="size-4" /></Button>
         </div>
       )}
 
@@ -185,7 +189,7 @@ function ExerciseBlock({ session, ex, order, live, sets, prior, mode, expanded, 
 }
 
 function ExerciseOptions({ session, order, onClose, onReplace }: { session: Session; order: number; onClose: () => void; onReplace: () => void }) {
-  const { t } = useApp();
+  const { t, prefs, toast } = useApp();
   const ex = session.exercises[order];
   const [label, setLabel] = useState(ex.conventionLabel ?? '');
   const last = session.exercises.length - 1;
@@ -216,6 +220,11 @@ function ExerciseOptions({ session, order, onClose, onReplace }: { session: Sess
           <Button disabled={order === 0} onClick={() => act(() => moveExercise(session.id, order, order - 1))}><ArrowUp className="size-4" />{t('workout.moveUp')}</Button>
           <Button disabled={order === last} onClick={() => act(() => moveExercise(session.id, order, order + 1))}><ArrowDown className="size-4" />{t('workout.moveDown')}</Button>
         </div>
+        {prefs.suggestions && !prefs.dismissed.includes(NO_SUGGEST + ex.exerciseId) && session.status === 'in_progress' && (
+          <Button variant="ghost" className="w-full" onClick={() => act(async () => { await addDismissed(NO_SUGGEST + ex.exerciseId); toast(t('workout.suggestionsOffFor', { name: ex.name })); })}>
+            <Lightbulb className="size-4" />{t('workout.noSuggestExercise')}
+          </Button>
+        )}
         <Button variant="danger" className="w-full" onClick={() => act(() => removeExercise(session.id, order))}><Trash2 className="size-4" />{t('workout.removeExercise')}</Button>
       </div>
     </Sheet>

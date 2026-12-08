@@ -230,5 +230,7 @@ export const preferencesSchema = z.object({
   lastBackupAt: iso.optional(),
   onboarded: z.boolean(),
   dismissed: z.array(z.string()).max(500),
+  // One-off changes to the weekly schedule: skip a planned item on a day, or move it to another day.
+  overrides: z.array(z.object({ date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), entryId: id, action: z.enum(['skip', 'move']), to: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional() })).max(500).optional(),
 });
 export type Preferences = z.infer<typeof preferencesSchema>;
