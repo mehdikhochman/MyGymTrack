@@ -18,8 +18,16 @@ describe('progression suggestions (double progression)', () => {
   it('adds one increment once every set reaches the top of the range', () => {
     expect(suggestNext(sets([[100, 12], [100, 12]]), range, 5, 'weight_reps')).toMatchObject({ kind: 'add_weight', weightKg: 105, reps: 8 });
   });
-  it('holds the load when the last session was at failure (RIR 0)', () => {
-    expect(suggestNext(sets([[100, 12, 0], [100, 12, 1]]), range, 5, 'weight_reps')).toMatchObject({ kind: 'hold', weightKg: 100 });
+  it('adds weight once the top of the range is reached, even when sets went to failure (RIR 0)', () => {
+    expect(suggestNext(sets([[100, 12, 0], [100, 12, 1]]), range, 5, 'weight_reps')).toMatchObject({ kind: 'add_weight', weightKg: 105, reps: 8 });
+  });
+
+  it('ignores a lighter back-off or drop set when judging the working weight', () => {
+    expect(suggestNext(sets([[100, 12, 1], [100, 12, 1], [70, 15, 0]]), range, 2.5, 'weight_reps')).toMatchObject({ kind: 'add_weight', weightKg: 102.5 });
+  });
+
+  it('gives no suggestion for fixed-rep jumps', () => {
+    expect(suggestNext(sets([[0, 3, 2], [0, 3, 2]]), { repMin: 3, repMax: 3 }, 2.5, 'reps_only')).toBeNull();
   });
   it('aims for the bottom of the range when below it', () => {
     expect(suggestNext(sets([[100, 6], [100, 5]]), range, 5, 'weight_reps')).toMatchObject({ kind: 'reach_range', reps: 8 });

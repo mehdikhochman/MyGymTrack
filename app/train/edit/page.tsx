@@ -7,7 +7,7 @@ import { useApp } from '@/components/app/AppProvider';
 import { Button, Card, Field, Input, NumberField, PageHeader, Select, Textarea } from '@/components/ui';
 import { ExercisePicker } from '@/components/exercises/ExercisePicker';
 import { store } from '@/lib/db';
-import type { WorkoutTemplate } from '@/lib/db/types';
+import { SESSION_TYPES, type SessionType, type WorkoutTemplate } from '@/lib/db/types';
 import { emptyTemplate, saveTemplate } from '@/lib/data/templates';
 import { exerciseName } from '@/lib/data/names';
 import { useExercises } from '@/lib/hooks';
@@ -66,6 +66,12 @@ function TemplateEditor() {
         <Field label={t('template.defaultRest')} htmlFor="tpl-rest">
           <Select id="tpl-rest" value={draft.defaultRestSec} onChange={(e) => setDraft({ ...draft, defaultRestSec: Number(e.target.value) })}>
             {REST_OPTIONS.map((s) => <option key={s} value={s}>{restLabel(s)}</option>)}
+          </Select>
+        </Field>
+        <Field label={t('template.usualType')} hint={t('template.usualTypeHint')} htmlFor="tpl-type">
+          <Select id="tpl-type" value={draft.sessionType ?? ''} onChange={(e) => setDraft({ ...draft, sessionType: (e.target.value || undefined) as SessionType | undefined })}>
+            <option value="">{t('template.askEachTime')}</option>
+            {SESSION_TYPES.map((s) => <option key={s} value={s}>{t(`sessionType.${s}`)}</option>)}
           </Select>
         </Field>
       </Card>

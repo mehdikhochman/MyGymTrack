@@ -17,11 +17,14 @@ const ROWS: Row[] = [
   ['smith_squat', 'Smith Machine Squat', 'Squat à la Smith', 'quads', ['glutes'], 'smith', 'compound', 'weight_reps', 'plates_only'],
   ['step_up', 'Step-Up', 'Montée sur banc', 'quads', ['glutes'], 'dumbbell', 'compound', 'weight_reps', 'per_dumbbell'],
   ['pendulum_squat', 'Pendulum Squat', 'Pendulum squat', 'quads', ['glutes'], 'machine', 'compound', 'weight_reps', 'plates_only'],
+  ['box_jump', 'Box Jump', 'Saut sur box', 'quads', ['glutes', 'calves'], 'bodyweight', 'compound', 'reps_only', 'bodyweight'],
+  ['broad_jump', 'Broad Jump', 'Saut en longueur sans élan', 'quads', ['glutes', 'hamstrings', 'calves'], 'bodyweight', 'compound', 'reps_only', 'bodyweight'],
   ['sissy_squat', 'Sissy Squat', 'Sissy squat', 'quads', [], 'bodyweight', 'isolation', 'bodyweight', 'bodyweight'],
   ['bodyweight_squat', 'Bodyweight Squat', 'Squat au poids du corps', 'quads', ['glutes'], 'bodyweight', 'compound', 'bodyweight', 'bodyweight'],
   // Hamstrings
   ['romanian_deadlift', 'Romanian Deadlift', 'Soulevé de terre roumain', 'hamstrings', ['glutes', 'back'], 'barbell', 'compound', 'weight_reps', 'bar_included'],
   ['db_romanian_deadlift', 'Dumbbell Romanian Deadlift', 'Soulevé de terre roumain haltères', 'hamstrings', ['glutes'], 'dumbbell', 'compound', 'weight_reps', 'per_dumbbell'],
+  ['smith_romanian_deadlift', 'Smith Machine Romanian Deadlift', 'Soulevé de terre roumain à la Smith', 'hamstrings', ['glutes', 'back'], 'smith', 'compound', 'weight_reps', 'plates_only'],
   ['seated_leg_curl', 'Seated Leg Curl', 'Leg curl assis', 'hamstrings', [], 'machine', 'isolation', 'weight_reps', 'machine_stack'],
   ['lying_leg_curl', 'Lying Leg Curl', 'Leg curl allongé', 'hamstrings', [], 'machine', 'isolation', 'weight_reps', 'machine_stack'],
   ['stiff_leg_deadlift', 'Stiff-Leg Deadlift', 'Soulevé de terre jambes tendues', 'hamstrings', ['glutes', 'back'], 'barbell', 'compound', 'weight_reps', 'bar_included'],
@@ -38,6 +41,7 @@ const ROWS: Row[] = [
   ['sumo_deadlift', 'Sumo Deadlift', 'Soulevé de terre sumo', 'glutes', ['quads', 'hamstrings', 'back'], 'barbell', 'compound', 'weight_reps', 'bar_included'],
   // Calves
   ['standing_calf_raise', 'Standing Calf Raise', 'Mollets debout', 'calves', [], 'machine', 'isolation', 'weight_reps', 'machine_stack'],
+  ['smith_calf_raise', 'Smith Machine Calf Raise', 'Mollets debout à la Smith', 'calves', [], 'smith', 'isolation', 'weight_reps', 'plates_only'],
   ['seated_calf_raise', 'Seated Calf Raise', 'Mollets assis', 'calves', [], 'machine', 'isolation', 'weight_reps', 'plates_only'],
   ['leg_press_calf_raise', 'Leg Press Calf Raise', 'Mollets à la presse', 'calves', [], 'machine', 'isolation', 'weight_reps', 'plates_only'],
   ['single_leg_calf_raise', 'Single-Leg Calf Raise', 'Mollets unilatéral', 'calves', [], 'dumbbell', 'isolation', 'weight_reps', 'per_dumbbell'],

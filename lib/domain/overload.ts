@@ -2,8 +2,9 @@ import type { SetLog, Tracking } from '@/lib/db/types';
 import { countable } from './calc';
 
 // Double progression, suggested (never applied automatically):
-// add reps inside the target range; once every working set at the working weight reaches the top of the range
-// (and recorded effort isn't at failure), suggest one small weight increase and reps back near the bottom.
+// add reps inside the target range; once every working set at the working weight reaches the top of the range,
+// suggest one small weight increase and reps back at the bottom of the range. Sets taken to failure count too:
+// reaching the top of the range is the signal. Exercises with a fixed rep target and no load (jumps) get no suggestion.
 
 export type Suggestion = {
   kind: 'add_reps' | 'add_weight' | 'reach_range' | 'hold' | 'add_time';
@@ -37,16 +38,11 @@ export function suggestNext(
   const reps = atW.map((s) => s.reps ?? 0);
   const first = reps[0];
   const basedOn = { weightKg: tracking === 'reps_only' ? null : w, reps: first };
-  const rirs = atW.map((s) => s.rir).filter((r): r is number => r !== null && r !== undefined);
-  const atFailure = rirs.length > 0 && rirs.some((r) => r === 0);
   const canLoad = tracking !== 'reps_only' && incrementKg > 0 && !(assisted && w <= 0);
 
+  if (tracking === 'reps_only' && repMin === repMax) return null;
   if (reps.every((r) => r >= repMax)) {
-    if (atFailure || !canLoad) {
-      return atFailure
-        ? { kind: 'hold', weightKg: basedOn.weightKg, reps: repMax, basedOn }
-        : { kind: 'add_reps', weightKg: basedOn.weightKg, reps: first + 1, basedOn };
-    }
+    if (!canLoad) return { kind: 'add_reps', weightKg: basedOn.weightKg, reps: first + 1, basedOn };
     const next = assisted ? Math.max(0, w - incrementKg) : w + incrementKg;
     return { kind: 'add_weight', weightKg: next, reps: repMin, basedOn };
   }

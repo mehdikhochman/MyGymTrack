@@ -73,6 +73,10 @@ export const templateSchema = z.object({
   description: text(500).optional(),
   exercises: z.array(templateExerciseSchema).max(40),
   defaultRestSec: z.number().int().min(0).max(1800),
+  // Usual session type, preselected when starting this workout.
+  sessionType: z.enum(SESSION_TYPES).optional(),
+  // Set when the workout comes from a ready-made plan.
+  programId: z.string().max(64).optional(),
   archived: z.boolean(),
   createdAt: iso,
   updatedAt: iso,
@@ -231,6 +235,8 @@ export const preferencesSchema = z.object({
   onboarded: z.boolean(),
   dismissed: z.array(z.string()).max(500),
   // One-off changes to the weekly schedule: skip a planned item on a day, or move it to another day.
+  // Ready-made plan being followed: which block (exercise set) and when it started (weeks count from that Monday).
+  program: z.object({ id: z.string().max(64), block: z.number().int().min(1).max(2), startedAt: iso }).optional(),
   overrides: z.array(z.object({ date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), entryId: id, action: z.enum(['skip', 'move']), to: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional() })).max(500).optional(),
 });
 export type Preferences = z.infer<typeof preferencesSchema>;

@@ -2,6 +2,7 @@ import { nowIso, store, uid } from '@/lib/db';
 import type { Exercise, Session, SessionExercise, SessionType, SetLog, WorkoutTemplate } from '@/lib/db/types';
 import { exerciseKey } from '@/lib/domain/calc';
 import { previousPerformance } from '@/lib/domain/prefill';
+import { deloadSets } from '@/lib/domain/program';
 import { byComparable, loadTraining } from './training';
 import { exerciseName, type Lang } from './names';
 
@@ -29,14 +30,19 @@ function snapshot(ex: Exercise, lang: Lang, opts: { repMin?: number; repMax?: nu
 }
 
 /** Set rows prefilled from the previous comparable performance (same type first). Never marked completed. */
-async function prefillRows(sessionId: string, type: SessionType, ex: SessionExercise, order: number, targetSets: number): Promise<SetLog[]> {
+async function prefillRows(sessionId: string, type: SessionType, ex: SessionExercise, order: number, targetSets: number, exact = false): Promise<SetLog[]> {
   const history = byComparable(await loadTraining(), { excludeSessionId: sessionId }).get(exerciseKey(ex));
   const prev = history ? previousPerformance(history.perfs, type) : null;
   const source = prev?.perf.completedSets ?? [];
   const working = source.filter((s) => s.kind === 'working');
-  const rows: Pick<SetLog, 'weightKg' | 'reps' | 'durationSec' | 'kind'>[] = source.map((s) => ({
+  let rows: Pick<SetLog, 'weightKg' | 'reps' | 'durationSec' | 'kind'>[] = source.map((s) => ({
     weightKg: s.weightKg, reps: s.reps, durationSec: s.durationSec ?? null, kind: s.kind,
   }));
+  if (exact) {
+    // Easy week: keep the warm-ups and only the first working sets, same weights.
+    let n = 0;
+    rows = rows.filter((r) => r.kind === 'warmup' || ++n <= targetSets);
+  }
   const last = working[working.length - 1];
   while (rows.filter((r) => r.kind === 'working').length < targetSets) {
     rows.push(last
@@ -51,7 +57,7 @@ async function prefillRows(sessionId: string, type: SessionType, ex: SessionExer
   }));
 }
 
-export async function startWorkout(opts: { template?: WorkoutTemplate; type: SessionType; lang: Lang; restDefaultSec: number; name?: string }) {
+export async function startWorkout(opts: { template?: WorkoutTemplate; type: SessionType; lang: Lang; restDefaultSec: number; name?: string; deload?: boolean }) {
   const s = store();
   const existing = await activeSession();
   if (existing) return existing.id;
@@ -68,7 +74,10 @@ export async function startWorkout(opts: { template?: WorkoutTemplate; type: Ses
     exercises: items.map((te) => snapshot(byId.get(te.exerciseId)!, opts.lang, { repMin: te.repMin, repMax: te.repMax, restSec: te.restSec, notes: te.notes })),
   };
   const sets: SetLog[] = [];
-  for (const [order, ex] of session.exercises.entries()) sets.push(...(await prefillRows(session.id, session.type, ex, order, items[order].sets)));
+  for (const [order, ex] of session.exercises.entries()) {
+    const target = opts.deload ? deloadSets(items[order].sets) : items[order].sets;
+    sets.push(...(await prefillRows(session.id, session.type, ex, order, target, opts.deload)));
+  }
   await s.transaction(async () => {
     await s.sessions.put(session);
     await s.sets.bulkPut(sets);

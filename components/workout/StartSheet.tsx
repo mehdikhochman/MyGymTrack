@@ -3,21 +3,26 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useApp } from '@/components/app/AppProvider';
-import { Button, Sheet, cn } from '@/components/ui';
+import { Button, Sheet, Switch, cn } from '@/components/ui';
 import { SESSION_TYPES, type SessionType, type WorkoutTemplate } from '@/lib/db/types';
 import { startWorkout } from '@/lib/data/workouts';
+import { activeProgram } from '@/lib/data/programs';
 
 /** Pick Heavy / Medium / Light, then start (prefilled from the last session of that type). */
 export function StartSheet({ template, open, onClose, defaultType }: { template?: WorkoutTemplate; open: boolean; onClose: () => void; defaultType?: SessionType }) {
   const { t, prefs, lang } = useApp();
   const router = useRouter();
-  const [type, setType] = useState<SessionType>(defaultType ?? prefs.defaultSessionType);
+  const [type, setType] = useState<SessionType>(defaultType ?? template?.sessionType ?? prefs.defaultSessionType);
   const [busy, setBusy] = useState(false);
+  // Plan workouts in the easy week start with half the sets (can be switched off).
+  const plan = activeProgram(prefs);
+  const inDeload = !!template?.programId && plan?.program.id === template.programId && plan.phase === 'deload';
+  const [deload, setDeload] = useState(inDeload);
 
   async function start() {
     setBusy(true);
     try {
-      await startWorkout({ template, type, lang, restDefaultSec: prefs.restDefaultSec, name: template ? undefined : t('train.emptyWorkout') });
+      await startWorkout({ template, type, lang, restDefaultSec: prefs.restDefaultSec, name: template ? undefined : t('train.emptyWorkout'), deload: inDeload && deload });
       router.push('/train/active');
     } finally {
       setBusy(false);
@@ -40,6 +45,7 @@ export function StartSheet({ template, open, onClose, defaultType }: { template?
           </button>
         ))}
       </div>
+      {inDeload && <div className="mt-4"><Switch checked={deload} onChange={setDeload} label={t('program.deloadStart')} description={t('program.deloadStartHint')} /></div>}
     </Sheet>
   );
 }

@@ -14,7 +14,7 @@ No account, no server, no tracking. Everything lives in your browser's IndexedDB
 - **Exercise library** — about 100 built-in exercises (EN/FR), custom exercises, archive, search and filters. Weight conventions (plates only, per side, per dumbbell…) keep histories comparable.
 - **Progress** — strength charts, estimated 1RM (Epley), personal records, weekly sets per muscle against targets, summaries, consistency heatmap and streak, goals.
 - **Cardio, body metrics and photos** — runs and rides with pace and speed, body measurements, private progress photos stored on device.
-- **Planning and insights** — weekly schedule, progressive overload suggestions, cautious plateau detection, recovery reminders.
+- **Planning and insights** — ready-made plan (legs: size + athletic, 6 + 1 weeks) with week-by-week effort rules, weekly schedule, progressive overload suggestions, cautious plateau detection, recovery reminders.
 - **Your data** — versioned JSON backup and restore (photos included, merge or replace, validated and transactional), CSV export (ZIP, spreadsheet-safe, UTF-8) and import with duplicate detection, storage overview, protected storage, sample data, reset.
 - **Installable and offline** — PWA with install instructions, offline app shell, update banner that never touches your data.
 - English and French, kg/lb, km/mi, cm/in, light and dark themes.

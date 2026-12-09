@@ -6,10 +6,13 @@ import { countable } from './calc';
 
 export type MuscleSets = Record<Muscle, { direct: number; secondary: number; total: number }>;
 
+/** Jumps train power, not muscle size: they are not counted as hypertrophy volume. */
+export const POWER_EXERCISES = new Set(['ex_box_jump', 'ex_broad_jump']);
+
 export function muscleSets(entries: { ex: SessionExercise; set: SetLog }[], secondaryWeight: 0 | 0.5): MuscleSets {
   const out = Object.fromEntries(MUSCLES.map((m) => [m, { direct: 0, secondary: 0, total: 0 }])) as MuscleSets;
   for (const { ex, set } of entries) {
-    if (!countable(set)) continue;
+    if (!countable(set) || POWER_EXERCISES.has(ex.exerciseId)) continue;
     out[ex.primaryMuscle].direct += 1;
     for (const m of ex.secondaryMuscles) if (m !== ex.primaryMuscle) out[m].secondary += 1;
   }

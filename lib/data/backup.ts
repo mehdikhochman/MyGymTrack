@@ -207,10 +207,10 @@ export async function clearAllData(s: DataStore = store()) {
   });
 }
 
-/** Resets settings to their defaults; keeps language, onboarding state, backup date and training data. */
+/** Resets settings to their defaults; keeps language, onboarding state, backup date, the plan in progress and training data. */
 export async function resetPreferences(s: DataStore = store()) {
   const cur = await getPrefs();
-  await s.prefs.put({ ...defaultPreferences(cur.language), onboarded: cur.onboarded, lastBackupAt: cur.lastBackupAt });
+  await s.prefs.put({ ...defaultPreferences(cur.language), onboarded: cur.onboarded, lastBackupAt: cur.lastBackupAt, program: cur.program });
 }
 
 export async function recordCounts(s: DataStore = store()): Promise<Counts & { photoBytes: number }> {

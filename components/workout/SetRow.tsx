@@ -92,8 +92,8 @@ export function SetRow({ set, ex, prev, expanded, onExpand, onCompleted, records
                 className="min-h-10 px-1 font-semibold"
                 onChange={(e) => { setW(e.target.value); const v = parseDecimal(e.target.value); void updateSet(set.id, { weightKg: v === null ? null : unitToKg(Math.max(0, v), unit) }); }} />
             ) : <span className="text-center text-xs text-faint">—</span>}
-            <NumberField integer aria-label={t('workout.reps')} placeholder={`${ex.repMin}-${ex.repMax}`} value={r} disabled={set.completed}
-              className="min-h-10 px-1 font-semibold"
+            <NumberField integer aria-label={t('workout.reps')} placeholder={ex.repMin === ex.repMax ? `${ex.repMin}` : `${ex.repMin}-${ex.repMax}`} value={r} disabled={set.completed}
+              className="min-h-10 px-1 font-semibold placeholder:text-[13px] placeholder:font-normal"
               onChange={(e) => { const v = e.target.value.replace(/\D/g, '').slice(0, 3); setR(v); void updateSet(set.id, { reps: v === '' ? null : Number(v) }); }} />
           </>
         )}

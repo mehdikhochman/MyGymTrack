@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Ready-made plan **Legs: size + athletic** (Train → Plans): Monday heavy, Wednesday moderate, Friday light, Saturday run; 6 weeks then 1 easy week; block 2 swaps four exercises. One tap creates the three workouts (with coaching notes), sets the week (other schedule entries are paused) and optionally the plan's weight steps. Home and the workout screen show "Week N of 7" and that week's effort rule; easy-week workouts start with half the sets at last time's weights, without load increases.
+- New exercises: Box Jump, Broad Jump, Smith Machine Romanian Deadlift, Smith Machine Calf Raise. Jumps are not counted as hypertrophy volume.
+- Exercise notes from a workout are shown during the session; workouts can remember their usual session type (preselected at start).
+- Progression suggestions add weight once every set reaches the top of the range, including sets taken to failure; no suggestion for fixed-rep jumps.
 - Addresses from the previous MyGymTrack app (`/seance`, `/progres`, `/reglages`, `/exercices`, `/login`…) redirect to the matching Progress screen instead of a 404.
 
 ## 1.0.0 — 2026-12-08

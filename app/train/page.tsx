@@ -3,17 +3,21 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Archive, ArchiveRestore, Bike, Copy, Dumbbell, Footprints, Library, Pencil, Play, Plus } from 'lucide-react';
+import { Archive, ArchiveRestore, Bike, CalendarRange, Copy, Dumbbell, Footprints, Library, Pencil, Play, Plus } from 'lucide-react';
 import { useApp } from '@/components/app/AppProvider';
 import { Badge, Button, Card, EmptyState, PageHeader, Section } from '@/components/ui';
 import { StartSheet } from '@/components/workout/StartSheet';
+import { ProgramSheet, ProgramStatus } from '@/components/programs/ProgramSheet';
+import { activeProgram, PROGRAMS, type Program } from '@/lib/data/programs';
 import type { WorkoutTemplate } from '@/lib/db/types';
 import { duplicateTemplate, setTemplateArchived } from '@/lib/data/templates';
 import { exerciseName } from '@/lib/data/names';
 import { useActiveSession, useExercises, useTemplates, useTraining } from '@/lib/hooks';
 
 export default function TrainPage() {
-  const { t, tp, f, lang } = useApp();
+  const { t, tp, f, lang, prefs } = useApp();
+  const [viewing, setViewing] = useState<Program | null>(null);
+  const following = activeProgram(prefs);
   const router = useRouter();
   const templates = useTemplates();
   const exercises = useExercises();
@@ -49,6 +53,21 @@ export default function TrainPage() {
         <Button variant="outline" onClick={() => router.push('/history/cardio?new=1&activity=run')}><Footprints className="size-4" />{t('cardio.run')}</Button>
         <Button variant="outline" onClick={() => router.push('/history/cardio?new=1&activity=ride')}><Bike className="size-4" />{t('cardio.ride')}</Button>
       </div>
+
+      <Section title={t('program.plans')}>
+        {following ? <ProgramStatus onOpen={() => setViewing(following.program)} /> : PROGRAMS.map((p) => (
+          <Card key={p.id} className="space-y-3">
+            <div className="flex items-start gap-3">
+              <CalendarRange className="mt-0.5 size-5 shrink-0 text-accent-text" aria-hidden="true" />
+              <div className="min-w-0">
+                <h3 className="font-semibold">{p.name[lang]}</h3>
+                <p className="text-sm text-muted">{p.summary[lang]}</p>
+              </div>
+            </div>
+            <Button variant="outline" className="w-full" onClick={() => setViewing(p)}>{t('program.viewPlan')}</Button>
+          </Card>
+        ))}
+      </Section>
 
       <Section title={showArchived ? t('train.archivedWorkouts') : t('train.workouts')}
         action={archivedCount > 0 && <Button variant="ghost" size="sm" onClick={() => setShowArchived(!showArchived)}>{showArchived ? t('train.workouts') : `${t('train.archivedWorkouts')} (${archivedCount})`}</Button>}>
@@ -87,6 +106,7 @@ export default function TrainPage() {
         </div>
       </Section>
 
+      {viewing && <ProgramSheet open program={viewing} onClose={() => setViewing(null)} />}
       {starting && <StartSheet open template={starting === 'empty' ? undefined : starting} onClose={() => setStarting(null)} />}
     </div>
   );

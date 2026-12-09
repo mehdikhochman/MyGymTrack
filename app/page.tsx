@@ -22,6 +22,8 @@ import { deleteSession } from '@/lib/data/workouts';
 import { homeInsights } from '@/lib/data/insights';
 import { sessionExerciseName } from '@/lib/data/names';
 import { addDismissed } from '@/lib/data/prefs';
+import { ProgramSheet, ProgramStatus } from '@/components/programs/ProgramSheet';
+import { activeProgram, type Program } from '@/lib/data/programs';
 import { hasSampleData, removeSampleData } from '@/lib/data/sample';
 import { movePlanned, restorePlanned, skipPlanned } from '@/lib/data/schedule';
 import { useActiveSession, useCardio, useExercises, useSchedule, useTemplates, useTraining } from '@/lib/hooks';
@@ -38,6 +40,7 @@ export default function Home() {
   const demo = useLiveQuery(() => hasSampleData(), []);
   const { views } = useGoalViews();
   const [choosing, setChoosing] = useState(false);
+  const [viewingPlan, setViewingPlan] = useState<Program | null>(null);
   const [starting, setStarting] = useState<{ template?: WorkoutTemplate; type?: ScheduleEntry['sessionType'] } | null>(null);
   const [now] = useState(() => new Date());
   const today = dayKey(now);
@@ -152,6 +155,9 @@ export default function Home() {
           </Card>
         </Section>
       )}
+
+      <ProgramStatus compact onOpen={() => { const a = activeProgram(prefs); if (a) setViewingPlan(a.program); }} />
+      {viewingPlan && <ProgramSheet open program={viewingPlan} onClose={() => setViewingPlan(null)} />}
 
       {insight && (
         <InsightCard insight={insight} onDismiss={() => void addDismissed(insight.id)} />

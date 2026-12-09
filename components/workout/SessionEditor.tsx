@@ -17,6 +17,7 @@ import {
 } from '@/lib/data/workouts';
 import { useExercises, useSession, useTraining } from '@/lib/hooks';
 import { addDismissed, NO_SUGGEST } from '@/lib/data/prefs';
+import { activeProgram } from '@/lib/data/programs';
 import { SetRow } from './SetRow';
 import { startRest } from './rest';
 import { unlockAudio } from './RestTimer';
@@ -36,6 +37,9 @@ export function SessionEditor({ sessionId, mode }: { sessionId: string; mode: 'a
 
   if (!data || !history) return null;
   const { session, sets } = data;
+  // Workouts from the plan being followed show this week's effort rule; no load increases in the easy week.
+  const plan = activeProgram(prefs, new Date(session.startedAt));
+  const planSession = mode === 'active' && !!plan && !!session.templateId?.startsWith(`tpl_${plan.program.id}_`);
 
   async function onPick(e: Exercise) {
     if (picking?.replace !== undefined) await replaceExercise(sessionId, picking.replace, e, lang);
@@ -44,6 +48,11 @@ export function SessionEditor({ sessionId, mode }: { sessionId: string; mode: 'a
 
   return (
     <div className="space-y-4">
+      {planSession && plan && (
+        <p className={cn('rounded-2xl px-3 py-2 text-sm', plan.phase === 'deload' ? 'bg-warn-soft text-warn' : 'bg-surface-2 text-muted')}>
+          <span className="font-semibold">{t('program.weekOf', { week: Math.min(plan.week, plan.total), total: plan.total })} · </span>{t(`program.phase_${plan.phase}`)}
+        </p>
+      )}
       {session.exercises.length === 0 && <Card><p className="text-sm text-muted">{t('workout.noExercises')}</p></Card>}
       {session.exercises.map((ex, order) => {
         // Only sessions before this one count as "previous" (matters when editing history).
@@ -51,7 +60,7 @@ export function SessionEditor({ sessionId, mode }: { sessionId: string; mode: 'a
         return (
           <ExerciseBlock key={`${order}-${ex.exerciseId}`} session={session} ex={ex} order={order} live={liveById.get(ex.exerciseId)}
             sets={sets.filter((s) => s.exerciseOrder === order)} prior={prior} mode={mode}
-            expanded={expanded} setExpanded={setExpanded} onOptions={() => setOptions(order)} />
+            expanded={expanded} setExpanded={setExpanded} onOptions={() => setOptions(order)} holdLoad={planSession && plan?.phase === 'deload'} />
         );
       })}
       <Button variant="outline" size="lg" className="w-full" onClick={() => setPicking({})}><Plus className="size-5" />{t('workout.addExercise')}</Button>
@@ -66,9 +75,9 @@ export function SessionEditor({ sessionId, mode }: { sessionId: string; mode: 'a
   );
 }
 
-function ExerciseBlock({ session, ex, order, live, sets, prior, mode, expanded, setExpanded, onOptions }: {
+function ExerciseBlock({ session, ex, order, live, sets, prior, mode, expanded, setExpanded, onOptions, holdLoad }: {
   session: Session; ex: SessionExercise; order: number; live?: Exercise; sets: SetLog[]; prior: ExercisePerformance[];
-  mode: 'active' | 'edit'; expanded: string | null; setExpanded: (id: string | null) => void; onOptions: () => void;
+  mode: 'active' | 'edit'; expanded: string | null; setExpanded: (id: string | null) => void; onOptions: () => void; holdLoad?: boolean;
 }) {
   const { t, f, lang, prefs, toast } = useApp();
   const previous = previousPerformance(prior, session.type);
@@ -76,7 +85,7 @@ function ExerciseBlock({ session, ex, order, live, sets, prior, mode, expanded, 
   const records = recordsAgainst(prior, current, ex.tracking);
   const sameType = previous?.source === 'same' ? previous.perf : null;
   const dismissKey = `sugg:${session.id}:${order}`;
-  const suggestion = mode === 'active' && prefs.suggestions && sameType
+  const suggestion = mode === 'active' && prefs.suggestions && sameType && !holdLoad
     && !prefs.dismissed.includes(dismissKey) && !prefs.dismissed.includes(NO_SUGGEST + ex.exerciseId)
     ? suggestNext(sameType.sets, { repMin: ex.repMin, repMax: ex.repMax }, prefs.increments[ex.equipment] ?? 2.5, ex.tracking)
     : null;
@@ -132,7 +141,7 @@ function ExerciseBlock({ session, ex, order, live, sets, prior, mode, expanded, 
           <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted">
             <span>{t(`muscles.${ex.primaryMuscle}`)}</span>
             <span aria-hidden="true">·</span>
-            <span>{ex.repMin}–{ex.repMax} {t('units.reps')}</span>
+            <span>{ex.repMin === ex.repMax ? ex.repMin : `${ex.repMin}–${ex.repMax}`} {t('units.reps')}</span>
             {ex.tracking !== 'reps_only' && ex.tracking !== 'duration' && (
               <Badge tone={incompatible ? 'warn' : 'neutral'}>{ex.convention === 'custom' && ex.conventionLabel ? ex.conventionLabel : t(`convention.${ex.convention}`)}</Badge>
             )}
@@ -151,6 +160,7 @@ function ExerciseBlock({ session, ex, order, live, sets, prior, mode, expanded, 
           </p>
         ) : <p className="text-muted">{t('workout.firstTime')}</p>}
         {incompatible && <p className="mt-1 text-warn">{t('workout.convIncompatible')}</p>}
+        {ex.notes && <p className="mt-1 whitespace-pre-line text-ink/80">{ex.notes}</p>}
       </div>
 
       {suggestion && suggestionText && !ex.skipped && (
