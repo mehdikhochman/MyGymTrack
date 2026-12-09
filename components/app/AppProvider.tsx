@@ -7,6 +7,7 @@ import { store } from '@/lib/db';
 import { defaultPreferences } from '@/lib/db/defaults';
 import type { Preferences } from '@/lib/db/types';
 import { getPrefs, updatePrefs } from '@/lib/data/prefs';
+import { refreshPlanNotes } from '@/lib/data/programs';
 import { ensureBuiltIns, legDayTemplate } from '@/lib/data/seed';
 import { detectLanguage, translate, translatePlural, type PluralKey, type TKey, type Vars } from '@/lib/i18n';
 import { makeFormat, type Format } from '@/lib/i18n/format';
@@ -38,6 +39,7 @@ export function useApp() {
 async function boot() {
   const s = store();
   await ensureBuiltIns();
+  await refreshPlanNotes();
   if (!(await s.prefs.get('prefs'))) {
     const lang = detectLanguage();
     await s.transaction(async () => {

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Drop sets** on every exercise (except timed ones): "Add drop set" adds a row marked **D**, 30% lighter than the last completed set and rounded down to a weight you can load, and stops the rest timer (and no rest starts before a drop set next time). A drop set counts as **one working set** in weekly volume and workout totals; it is ignored by progression suggestions and rep records. Next time it comes back after the normal sets (not in the easy week). CSV export writes `set_type` = `drop` and import reads it back. Plan notes on Friday's leg curl and leg extension now point to the button.
 - Ready-made plan **Legs: size + athletic** (Train → Plans): Monday heavy, Wednesday moderate, Friday light, Saturday run; 6 weeks then 1 easy week; block 2 swaps four exercises. One tap creates the three workouts (with coaching notes), sets the week (other schedule entries are paused) and optionally the plan's weight steps. Home and the workout screen show "Week N of 7" and that week's effort rule; easy-week workouts start with half the sets at last time's weights, without load increases.
 - New exercises: Box Jump, Broad Jump, Smith Machine Romanian Deadlift, Smith Machine Calf Raise. Jumps are not counted as hypertrophy volume.
 - Exercise notes from a workout are shown during the session; workouts can remember their usual session type (preselected at start).

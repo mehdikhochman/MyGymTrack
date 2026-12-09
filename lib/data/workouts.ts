@@ -34,26 +34,30 @@ async function prefillRows(sessionId: string, type: SessionType, ex: SessionExer
   const history = byComparable(await loadTraining(), { excludeSessionId: sessionId }).get(exerciseKey(ex));
   const prev = history ? previousPerformance(history.perfs, type) : null;
   const source = prev?.perf.completedSets ?? [];
-  const working = source.filter((s) => s.kind === 'working');
-  let rows: Pick<SetLog, 'weightKg' | 'reps' | 'durationSec' | 'kind'>[] = source.map((s) => ({
-    weightKg: s.weightKg, reps: s.reps, durationSec: s.durationSec ?? null, kind: s.kind,
-  }));
+  type Row = Pick<SetLog, 'weightKg' | 'reps' | 'durationSec' | 'kind' | 'drop'>;
+  const toRow = (s: SetLog): Row => ({ weightKg: s.weightKg, reps: s.reps, durationSec: s.durationSec ?? null, kind: s.kind, ...(s.drop ? { drop: true } : {}) });
+  // Drop sets go back at the end; the easy week leaves them out.
+  let rows: Row[] = source.filter((s) => !s.drop).map(toRow);
+  const drops: Row[] = exact ? [] : source.filter((s) => s.drop && s.kind === 'working').map(toRow);
   if (exact) {
     // Easy week: keep the warm-ups and only the first working sets, same weights.
     let n = 0;
     rows = rows.filter((r) => r.kind === 'warmup' || ++n <= targetSets);
   }
+  const working = rows.filter((r) => r.kind === 'working');
   const last = working[working.length - 1];
-  while (rows.filter((r) => r.kind === 'working').length < targetSets) {
+  for (let n = working.length; n < targetSets; n++) {
     rows.push(last
       ? { weightKg: last.weightKg, reps: last.reps, durationSec: last.durationSec ?? null, kind: 'working' }
       : { weightKg: null, reps: null, durationSec: null, kind: 'working' });
   }
+  rows = [...rows, ...drops];
   return rows.map((r, i) => ({
     id: uid(), sessionId, exerciseId: ex.exerciseId, exerciseOrder: order, setNumber: i + 1,
     weightKg: ex.tracking === 'reps_only' || ex.tracking === 'duration' ? null : r.weightKg,
     reps: ex.tracking === 'duration' ? null : r.reps,
     durationSec: r.durationSec, rir: null, kind: r.kind, convention: ex.convention, completed: false,
+    ...(r.drop ? { drop: true } : {}),
   }));
 }
 
@@ -107,11 +111,39 @@ export async function addSet(sessionId: string, order: number) {
   const ex = session?.exercises[order];
   if (!session || !ex) return;
   const sets = (await s.sets.where('sessionId', sessionId)).filter((x) => x.exerciseOrder === order).sort((a, b) => a.setNumber - b.setNumber);
-  const last = sets[sets.length - 1];
+  const last = [...sets].reverse().find((x) => !x.drop) ?? sets[sets.length - 1]; // copy a normal set, not a drop set
   await s.sets.put({
-    id: uid(), sessionId, exerciseId: ex.exerciseId, exerciseOrder: order, setNumber: (last?.setNumber ?? 0) + 1,
+    id: uid(), sessionId, exerciseId: ex.exerciseId, exerciseOrder: order, setNumber: (sets[sets.length - 1]?.setNumber ?? 0) + 1,
     weightKg: last?.weightKg ?? null, reps: last?.reps ?? null, durationSec: last?.durationSec ?? null, rir: null,
     kind: 'working', convention: ex.convention, completed: false,
+  });
+}
+
+/** Weight for a drop set: 30% lighter, rounded down to a weight that can be loaded. */
+export function dropWeight(fromKg: number, incrementKg: number, drop = 0.3) {
+  const step = incrementKg > 0 ? incrementKg : 0.5;
+  const w = Math.floor((fromKg * (1 - drop)) / step + 1e-9) * step;
+  return Math.max(0, Math.round(w * 100) / 100);
+}
+
+/**
+ * Adds a drop set after the last set: same exercise, straight away, lighter weight, reps to be filled in.
+ * It is a working set, so it counts as one set in volume, but suggestions and rep records ignore it.
+ */
+export async function addDropSet(sessionId: string, order: number, incrementKg: number) {
+  const s = store();
+  const session = await s.sessions.get(sessionId);
+  const ex = session?.exercises[order];
+  if (!session || !ex) return;
+  const sets = (await s.sets.where('sessionId', sessionId)).filter((x) => x.exerciseOrder === order).sort((a, b) => a.setNumber - b.setNumber);
+  const working = sets.filter((x) => x.kind === 'working' && x.weightKg !== null);
+  const from = [...working].reverse().find((x) => x.completed) ?? working[working.length - 1];
+  const fromKg = from?.weightKg ?? null;
+  const weightKg = fromKg === null ? null : ex.tracking === 'assisted' ? fromKg : dropWeight(fromKg, incrementKg);
+  await s.sets.put({
+    id: uid(), sessionId, exerciseId: ex.exerciseId, exerciseOrder: order, setNumber: (sets[sets.length - 1]?.setNumber ?? 0) + 1,
+    weightKg, reps: null, durationSec: null, rir: null,
+    kind: 'working', drop: true, convention: ex.convention, completed: false,
   });
 }
 
@@ -146,7 +178,7 @@ export async function replaceExercise(sessionId: string, order: number, exercise
   const old = session?.exercises[order];
   if (!session || !old) return;
   const ex = snapshot(exercise, lang, { repMin: old.repMin, repMax: old.repMax, restSec: old.restSec });
-  const targetSets = Math.max(1, (await s.sets.where('sessionId', sessionId)).filter((x) => x.exerciseOrder === order && x.kind === 'working').length);
+  const targetSets = Math.max(1, (await s.sets.where('sessionId', sessionId)).filter((x) => x.exerciseOrder === order && x.kind === 'working' && !x.drop).length);
   const rows = await prefillRows(sessionId, session.type, ex, order, targetSets);
   await s.transaction(async () => {
     const oldSets = (await s.sets.where('sessionId', sessionId)).filter((x) => x.exerciseOrder === order);

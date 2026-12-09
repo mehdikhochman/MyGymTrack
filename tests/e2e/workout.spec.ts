@@ -69,3 +69,31 @@ test('create a workout, log it, survive a reload, finish and edit it', async ({ 
   await expect(page.getByText(/Last Heavy/)).toBeVisible();
   await expect(page.getByRole('button', { name: 'Undo set' })).toHaveCount(0);
 });
+
+test('a drop set follows straight on, 30% lighter, and counts as a set', async ({ page }) => {
+  await onboard(page);
+  await page.getByRole('link', { name: 'Train' }).first().click();
+  await page.getByRole('button', { name: 'New workout' }).click();
+  await page.getByLabel('Workout name').fill('Leg finisher');
+  await page.getByRole('button', { name: 'Add exercise' }).click();
+  await page.getByRole('searchbox', { name: 'Search exercises' }).fill('leg extension');
+  await page.getByRole('button', { name: /^Leg Extension/ }).click();
+  await page.getByRole('button', { name: 'Save' }).click();
+  await page.getByRole('heading', { name: 'Leg finisher' }).locator('xpath=ancestor::div[contains(@class,"rounded-")][1]').getByRole('button', { name: 'Start' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Start' }).click();
+  await page.waitForURL('**/train/active');
+
+  await page.getByLabel('Weight (kg)').first().fill('50');
+  await page.getByLabel('Reps').first().fill('12');
+  await page.getByRole('button', { name: 'Complete set' }).first().click();
+  await expect(page.getByRole('timer', { name: 'Rest' })).toBeVisible();
+
+  await page.getByRole('button', { name: 'Add drop set' }).click();
+  await expect(page.getByRole('timer', { name: 'Rest' })).toHaveCount(0); // no rest before a drop set
+  const drop = page.getByRole('button', { name: /\(Drop set\)$/ });
+  await expect(drop).toHaveText('D');
+  await expect(page.getByLabel('Weight (kg)').last()).toHaveValue('35');
+  await page.getByLabel('Reps').last().fill('10');
+  await page.getByRole('button', { name: 'Complete set' }).last().click();
+  await expect(page.getByRole('button', { name: 'Undo set' })).toHaveCount(2);
+});

@@ -53,6 +53,7 @@ export function performanceOf(session: Session, ex: SessionExercise, sets: SetLo
   const assisted = ex.tracking === 'assisted';
   const repsAtWeight = new Map<number, number>();
   for (const s of done) {
+    if (s.drop) continue; // a drop set is done tired at a lighter weight: not a fair rep comparison
     const key = Math.round((s.weightKg ?? 0) * 100);
     repsAtWeight.set(key, Math.max(repsAtWeight.get(key) ?? 0, s.reps ?? 0));
   }

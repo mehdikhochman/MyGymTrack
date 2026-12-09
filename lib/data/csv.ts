@@ -60,7 +60,7 @@ export async function buildCsvFiles(s: DataStore = store()): Promise<CsvFiles> {
       const ex = session.exercises[set.exerciseOrder];
       sets.push([
         session.id, session.startedAt, session.name, session.type, set.exerciseOrder, set.exerciseId, ex?.name, ex?.primaryMuscle, ex?.equipment, ex?.tracking,
-        set.convention, set.setNumber, set.kind, set.weightKg, set.reps, set.durationSec, set.rir, set.completed, set.completedAt, set.notes,
+        set.convention, set.setNumber, set.drop && set.kind === 'working' ? 'drop' : set.kind, set.weightKg, set.reps, set.durationSec, set.rir, set.completed, set.completedAt, set.notes,
       ]);
     }
   }
@@ -255,7 +255,8 @@ export async function planCsvImport(files: { name: string; text?: string; blob?:
           id: uid(), sessionId: id, exerciseId: ex.id, exerciseOrder: order,
           setNumber: Math.max(1, Math.round(num(r.set_number, false) ?? sets.filter((x) => x.exerciseOrder === order).length + 1)),
           weightKg: weight, reps: reps === null ? null : Math.round(reps), durationSec: num(r.duration_sec, t.decimalComma),
-          rir: num(r.rir, false), kind: r.set_type === 'warmup' ? 'warmup' : 'working', convention: exercisesInSession[order].convention,
+          rir: num(r.rir, false), kind: r.set_type === 'warmup' ? 'warmup' : 'working', ...(r.set_type === 'drop' ? { drop: true } : {}),
+          convention: exercisesInSession[order].convention,
           completed: r.completed ? r.completed.toLowerCase() !== 'false' : true, completedAt: isoDate(r.completed_at) ?? startedAt,
           notes: r.notes || undefined,
         };

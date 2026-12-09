@@ -69,6 +69,7 @@ export function SetRow({ set, ex, prev, expanded, onExpand, onCompleted, records
   }
 
   const warm = set.kind === 'warmup';
+  const drop = !warm && !!set.drop;
   const prevLabel = !prev ? '—' : ex.tracking === 'duration' ? f.duration(prev.durationSec ?? 0)
     : ex.tracking === 'reps_only' ? `${prev.reps ?? '—'}`
     : `${prev.weightKg !== null ? f.weightValue(prev.weightKg) : 0}×${prev.reps ?? '—'}`;
@@ -76,9 +77,9 @@ export function SetRow({ set, ex, prev, expanded, onExpand, onCompleted, records
   return (
     <div className={cn('rounded-xl', set.completed && 'bg-accent-soft', expanded && !set.completed && 'bg-surface-2')}>
       <div className="grid grid-cols-[2rem_3.6rem_1fr_1fr_2.75rem] items-center gap-1.5 px-1 py-1.5">
-        <button type="button" onClick={onExpand} aria-expanded={expanded} aria-label={`${t('workout.set')} ${set.setNumber}`}
-          className={cn('num flex size-8 items-center justify-center rounded-lg text-sm font-bold', warm ? 'bg-warn-soft text-warn' : 'text-muted')}>
-          {warm ? t('setKind.warmupShort') : set.setNumber}
+        <button type="button" onClick={onExpand} aria-expanded={expanded} aria-label={`${t('workout.set')} ${set.setNumber}${drop ? ` (${t('setKind.drop')})` : warm ? ` (${t('setKind.warmup')})` : ''}`}
+          className={cn('num flex size-8 items-center justify-center rounded-lg text-sm font-bold', warm ? 'bg-warn-soft text-warn' : drop ? 'bg-info-soft text-info' : 'text-muted')}>
+          {warm ? t('setKind.warmupShort') : drop ? t('setKind.dropShort') : set.setNumber}
         </button>
         <button type="button" onClick={onExpand} className="num truncate text-left text-xs text-muted" aria-label={`${t('workout.previous')}: ${prevLabel}`}>{prevLabel}</button>
         {ex.tracking === 'duration' ? (
@@ -134,8 +135,13 @@ export function SetRow({ set, ex, prev, expanded, onExpand, onCompleted, records
               <option value="">{t('workout.rir')} —</option>
               {[0, 1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{t('workout.rir')} {n}</option>)}
             </Select>
-            <Button size="sm" variant={warm ? 'secondary' : 'outline'} className="min-h-10" aria-pressed={warm}
-              onClick={() => updateSet(set.id, { kind: warm ? 'working' : 'warmup' })}>{warm ? t('setKind.warmup') : t('setKind.working')}</Button>
+            {drop ? (
+              <Button size="sm" variant="secondary" className="min-h-10" aria-pressed
+                onClick={() => updateSet(set.id, { drop: undefined })}>{t('setKind.drop')}</Button>
+            ) : (
+              <Button size="sm" variant={warm ? 'secondary' : 'outline'} className="min-h-10" aria-pressed={warm}
+                onClick={() => updateSet(set.id, { kind: warm ? 'working' : 'warmup' })}>{warm ? t('setKind.warmup') : t('setKind.working')}</Button>
+            )}
             <Button size="icon" variant="ghost" aria-label={t('workout.removeSet')} onClick={() => removeSet(set.id)}><Trash2 className="size-4 text-danger" /></Button>
           </div>
           <Input aria-label={t('workout.setNotes')} placeholder={t('workout.setNotes')} defaultValue={set.notes ?? ''} maxLength={300}

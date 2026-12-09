@@ -204,7 +204,7 @@ function ExerciseProgress() {
                 {prsBySession.get(p.sessionId)?.map((l) => <Badge key={l} tone="accent"><Trophy className="size-3" />{l}</Badge>)}
               </div>
               <p className="num text-sm text-muted">
-                {p.sets.map((s) => ex.tracking === 'duration' ? f.duration(s.durationSec ?? 0) : s.weightKg ? `${f.weightValue(s.weightKg)}×${s.reps ?? 0}` : `${s.reps ?? 0}`).join(' · ')}
+                {p.sets.map((s) => (s.drop ? `${t('setKind.dropShort')} ` : '') + (ex.tracking === 'duration' ? f.duration(s.durationSec ?? 0) : s.weightKg ? `${f.weightValue(s.weightKg)}×${s.reps ?? 0}` : `${s.reps ?? 0}`)).join(' · ')}
               </p>
             </Link>
           ))}

@@ -49,8 +49,8 @@ const WED_1: Item[] = [
 const FRI_1: Item[] = [
   it('broad_jump', 3, 5, 5, 90, 'Jump as far as you can, land softly.', 'Sautez le plus loin possible, réception souple.'),
   it('smith_squat', 3, 12, 15, 120, 'Last set to failure.', 'Dernière série jusqu’à l’échec.'),
-  it('seated_leg_curl', 3, 12, 15, 90, 'Last set to failure, then a drop set: −30% weight, max reps (add it as an extra set).', 'Dernière série à l’échec, puis dégressive : −30 % de charge, reps max (ajoutez-la comme série en plus).'),
-  it('leg_extension', 3, 15, 20, 75, 'Last set to failure, then a drop set: −30% weight, max reps (add it as an extra set).', 'Dernière série à l’échec, puis dégressive : −30 % de charge, reps max (ajoutez-la comme série en plus).'),
+  it('seated_leg_curl', 3, 12, 15, 90, 'Last set to failure, then a drop set: −30% weight, max reps (tap “Add drop set”).', 'Dernière série à l’échec, puis dégressive : −30 % de charge, reps max (touchez « Série dégressive »).'),
+  it('leg_extension', 3, 15, 20, 75, 'Last set to failure, then a drop set: −30% weight, max reps (tap “Add drop set”).', 'Dernière série à l’échec, puis dégressive : −30 % de charge, reps max (touchez « Série dégressive »).'),
   it('walking_lunge', 2, 12, 12, 90, 'Reps per leg. Long steps.', 'Reps par jambe. Grands pas.'),
   it('smith_calf_raise', 3, 15, 20, 60, 'Last set to failure, pause 2 s at the bottom.', 'Dernière série à l’échec, pause 2 s en bas.'),
 ];
@@ -170,4 +170,21 @@ export function activeProgram(prefs: Preferences, now = new Date()) {
   const p = programById(prefs.program?.id);
   if (!p || !prefs.program) return null;
   return { program: p, block: prefs.program.block as 1 | 2, ...programWeek(prefs.program.startedAt, now, p.shape) };
+}
+
+/** Plan notes that changed in an update: old text → new text, both languages. */
+const NOTE_UPDATES: Record<string, string> = {
+  'Last set to failure, then a drop set: −30% weight, max reps (add it as an extra set).': 'Last set to failure, then a drop set: −30% weight, max reps (tap “Add drop set”).',
+  'Dernière série à l’échec, puis dégressive : −30 % de charge, reps max (ajoutez-la comme série en plus).': 'Dernière série à l’échec, puis dégressive : −30 % de charge, reps max (touchez « Série dégressive »).',
+};
+
+/** Updates plan workouts whose notes still read exactly as the app wrote them; notes the user edited are left alone. */
+export async function refreshPlanNotes() {
+  const s = store();
+  const changed: WorkoutTemplate[] = [];
+  for (const tpl of await s.templates.all()) {
+    if (!tpl.programId || !tpl.exercises.some((e) => e.notes && NOTE_UPDATES[e.notes])) continue;
+    changed.push({ ...tpl, exercises: tpl.exercises.map((e) => (e.notes && NOTE_UPDATES[e.notes] ? { ...e, notes: NOTE_UPDATES[e.notes] } : e)) });
+  }
+  if (changed.length) await s.templates.bulkPut(changed);
 }

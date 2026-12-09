@@ -37,7 +37,7 @@ export const en = {
   },
   sessionType: { heavy: 'Heavy', medium: 'Medium', light: 'Light' },
   sessionTypeHint: { heavy: 'Lower reps, heavier loads', medium: 'Your usual training', light: 'Easier, lower effort' },
-  setKind: { warmup: 'Warm-up', working: 'Working', warmupShort: 'W' },
+  setKind: { warmup: 'Warm-up', working: 'Working', warmupShort: 'W', drop: 'Drop set', dropShort: 'D' },
   onboarding: {
     welcome: 'Welcome to Progress', intro: 'Track your workouts, see your progress, know what to aim for next. Your data stays on this device. No account needed.',
     language: 'Language', units: 'Weight unit', frequency: 'How many times a week do you want to train?', perWeek: 'per week',
@@ -76,7 +76,7 @@ export const en = {
     dismissSuggestion: 'Dismiss suggestion', noSuggestExercise: 'Stop suggesting for this exercise', suggestionsOffFor: 'Suggestions turned off for {name}.',
     finish: 'Finish', discard: 'Discard workout', discardConfirm: 'Discard this workout? Logged sets will be deleted.',
     elapsed: 'Elapsed', set: 'Set', previous: 'Previous', weight: 'Weight', reps: 'Reps', rir: 'RIR', rirHint: 'Reps in reserve (optional)',
-    duration: 'Time', addSet: 'Add set', removeSet: 'Remove set', completeSet: 'Complete set', undoSet: 'Undo set',
+    duration: 'Time', addSet: 'Add set', addDropSet: 'Add drop set', removeSet: 'Remove set', completeSet: 'Complete set', undoSet: 'Undo set',
     addExercise: 'Add exercise', replace: 'Replace', skipExercise: 'Skip exercise', unskip: 'Unskip', skippedLabel: 'Skipped',
     moveUp: 'Move up', moveDown: 'Move down', removeExercise: 'Remove from workout', weightConvention: 'Weight convention',
     customLabel: 'Describe the convention', sameType: 'Last {type}', fallback: 'Last session ({type})', firstTime: 'First time — this session sets your baseline.',

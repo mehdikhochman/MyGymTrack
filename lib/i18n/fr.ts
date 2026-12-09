@@ -37,7 +37,7 @@ export const fr: Dict = {
   },
   sessionType: { heavy: 'Lourde', medium: 'Moyenne', light: 'Légère' },
   sessionTypeHint: { heavy: 'Moins de répétitions, charges lourdes', medium: 'Votre entraînement habituel', light: 'Plus facile, effort réduit' },
-  setKind: { warmup: 'Échauffement', working: 'Effective', warmupShort: 'É' },
+  setKind: { warmup: 'Échauffement', working: 'Effective', warmupShort: 'É', drop: 'Série dégressive', dropShort: 'D' },
   onboarding: {
     welcome: 'Bienvenue dans Progress', intro: 'Notez vos séances, voyez vos progrès, sachez quoi viser la prochaine fois. Vos données restent sur cet appareil. Aucun compte nécessaire.',
     language: 'Langue', units: 'Unité de poids', frequency: 'Combien de fois par semaine voulez-vous vous entraîner ?', perWeek: 'par semaine',
@@ -76,7 +76,7 @@ export const fr: Dict = {
     dismissSuggestion: 'Masquer la suggestion', noSuggestExercise: 'Ne plus suggérer pour cet exercice', suggestionsOffFor: 'Suggestions désactivées pour {name}.',
     finish: 'Terminer', discard: 'Abandonner la séance', discardConfirm: 'Abandonner cette séance ? Les séries notées seront supprimées.',
     elapsed: 'Durée', set: 'Série', previous: 'Précédent', weight: 'Poids', reps: 'Rép.', rir: 'RIR', rirHint: 'Répétitions en réserve (facultatif)',
-    duration: 'Temps', addSet: 'Ajouter une série', removeSet: 'Supprimer la série', completeSet: 'Valider la série', undoSet: 'Annuler la série',
+    duration: 'Temps', addSet: 'Ajouter une série', addDropSet: 'Série dégressive', removeSet: 'Supprimer la série', completeSet: 'Valider la série', undoSet: 'Annuler la série',
     addExercise: 'Ajouter un exercice', replace: 'Remplacer', skipExercise: 'Passer l’exercice', unskip: 'Reprendre', skippedLabel: 'Passé',
     moveUp: 'Monter', moveDown: 'Descendre', removeExercise: 'Retirer de la séance', weightConvention: 'Convention de poids',
     customLabel: 'Décrivez la convention', sameType: 'Dernière séance {type}', fallback: 'Dernière séance ({type})', firstTime: 'Première fois : cette séance sert de référence.',

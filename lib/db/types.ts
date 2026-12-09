@@ -128,6 +128,8 @@ export const setSchema = z.object({
   durationSec: z.number().min(0).max(86_400).nullable().optional(),
   rir: z.number().int().min(0).max(10).nullable().optional(),
   kind: z.enum(SET_KINDS),
+  /** A drop set: done straight after the previous set at a lighter weight. Counts as one working set. */
+  drop: z.boolean().optional(),
   convention: z.enum(CONVENTIONS),
   completed: z.boolean(),
   completedAt: iso.optional(),

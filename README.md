@@ -10,7 +10,7 @@ No account, no server, no tracking. Everything lives in your browser's IndexedDB
 
 ## Features
 
-- **Workout logging** — templates, Heavy / Medium / Light sessions, prefill from the last comparable session, warm-up and working sets, RIR, notes, steppers, one-tap set completion with undo, autosave and restore, rest timer that survives reloads.
+- **Workout logging** — templates, Heavy / Medium / Light sessions, prefill from the last comparable session, warm-up, working and drop sets (a drop set counts as one set), RIR, notes, steppers, one-tap set completion with undo, autosave and restore, rest timer that survives reloads.
 - **Exercise library** — about 100 built-in exercises (EN/FR), custom exercises, archive, search and filters. Weight conventions (plates only, per side, per dumbbell…) keep histories comparable.
 - **Progress** — strength charts, estimated 1RM (Epley), personal records, weekly sets per muscle against targets, summaries, consistency heatmap and streak, goals.
 - **Cardio, body metrics and photos** — runs and rides with pace and speed, body measurements, private progress photos stored on device.

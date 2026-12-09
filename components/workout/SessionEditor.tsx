@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { ArrowDown, ArrowUp, MoreHorizontal, Plus, RefreshCw, SkipForward, Trash2, Trophy, X, Lightbulb } from 'lucide-react';
+import { ArrowDown, ArrowUp, ChevronsDown, MoreHorizontal, Plus, RefreshCw, SkipForward, Trash2, Trophy, X, Lightbulb } from 'lucide-react';
 import { useApp } from '@/components/app/AppProvider';
 import { Badge, Button, Card, Field, Input, Select, Sheet, Textarea, cn } from '@/components/ui';
 import { ExercisePicker } from '@/components/exercises/ExercisePicker';
@@ -13,13 +13,13 @@ import { suggestNext } from '@/lib/domain/overload';
 import { byComparable } from '@/lib/data/training';
 import { sessionExerciseName } from '@/lib/data/names';
 import {
-  addExercise, addSet, completeSet, moveExercise, removeExercise, replaceExercise, updateSession, updateSessionExercise, updateSet,
+  addDropSet, addExercise, addSet, completeSet, moveExercise, removeExercise, replaceExercise, updateSession, updateSessionExercise, updateSet,
 } from '@/lib/data/workouts';
 import { useExercises, useSession, useTraining } from '@/lib/hooks';
 import { addDismissed, NO_SUGGEST } from '@/lib/data/prefs';
 import { activeProgram } from '@/lib/data/programs';
 import { SetRow } from './SetRow';
-import { startRest } from './rest';
+import { clearRest, startRest } from './rest';
 import { unlockAudio } from './RestTimer';
 
 /** Logs or edits a session. `active` = live workout (rest timer, suggestions); `edit` = correcting history. */
@@ -108,7 +108,10 @@ function ExerciseBlock({ session, ex, order, live, sets, prior, mode, expanded, 
     await completeSet(set.id, completed);
     if (completed) {
       setExpanded(null);
-      if (mode === 'active' && set.kind === 'working' && prefs.restAutoStart) startRest(session.id, ex.restSec || prefs.restDefaultSec);
+      // No rest before a drop set: it follows straight on.
+      const next = sets.find((s) => s.setNumber === set.setNumber + 1);
+      const dropNext = next?.drop && !next.completed;
+      if (mode === 'active' && set.kind === 'working' && prefs.restAutoStart && !dropNext) startRest(session.id, ex.restSec || prefs.restDefaultSec);
     } else if (mode === 'active') {
       toast(t('workout.undoSet'));
     }
@@ -117,13 +120,14 @@ function ExerciseBlock({ session, ex, order, live, sets, prior, mode, expanded, 
   function applySuggestion() {
     if (!suggestion) return;
     for (const s of sets) {
-      if (s.completed || s.kind !== 'working') continue;
+      if (s.completed || s.kind !== 'working' || s.drop) continue;
       void updateSet(s.id, ex.tracking === 'duration' ? { durationSec: suggestion.durationSec ?? null } : { weightKg: suggestion.weightKg ?? s.weightKg, reps: suggestion.reps });
     }
   }
 
   const prevLine = previous
-    ? previous.perf.completedSets.filter((s) => s.kind === 'working').map((s) => (ex.tracking === 'duration' ? f.duration(s.durationSec ?? 0) : ex.tracking === 'reps_only' ? `${s.reps}` : `${f.weightValue(s.weightKg ?? 0)}×${s.reps}`)).join(' · ')
+    ? previous.perf.completedSets.filter((s) => s.kind === 'working')
+      .map((s) => (s.drop ? `${t('setKind.dropShort')} ` : '') + (ex.tracking === 'duration' ? f.duration(s.durationSec ?? 0) : ex.tracking === 'reps_only' ? `${s.reps}` : `${f.weightValue(s.weightKg ?? 0)}×${s.reps}`)).join(' · ')
     : null;
   const target = suggestion && (ex.tracking === 'reps_only' || suggestion.weightKg === null
     ? `${suggestion.reps} ${t('units.reps')}`
@@ -191,7 +195,17 @@ function ExerciseBlock({ session, ex, order, live, sets, prior, mode, expanded, 
                 records={badges.get(set.id) ?? []} incrementKg={prefs.increments[ex.equipment] ?? 2.5} />
             ))}
           </div>
-          <Button variant="ghost" size="sm" className="w-full" onClick={() => addSet(session.id, order)}><Plus className="size-4" />{t('workout.addSet')}</Button>
+          {ex.tracking === 'duration' ? (
+            <Button variant="ghost" size="sm" className="w-full" onClick={() => addSet(session.id, order)}><Plus className="size-4" />{t('workout.addSet')}</Button>
+          ) : (
+            <div className="grid grid-cols-2 gap-1">
+              <Button variant="ghost" size="sm" onClick={() => addSet(session.id, order)}><Plus className="size-4" />{t('workout.addSet')}</Button>
+              <Button variant="ghost" size="sm" onClick={() => {
+                if (mode === 'active') clearRest(); // a drop set follows straight on
+                void addDropSet(session.id, order, prefs.increments[ex.equipment] ?? 2.5);
+              }}><ChevronsDown className="size-4" />{t('workout.addDropSet')}</Button>
+            </div>
+          )}
         </>
       )}
     </Card>
